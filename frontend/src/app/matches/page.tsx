@@ -92,7 +92,7 @@ function Forecasts() {
                 <th>Start</th>
                 <th>Event</th>
                 <th className="w-[38%]">Forecast</th>
-                <th className="text-right">Upset</th>
+                <th className="text-right" title="Probability that the lower-ranked player (by Elo when unranked) wins">Upset</th>
                 <th className="text-right">Agree</th>
                 <th className="text-right">Sets</th>
                 <th>Conf.</th>

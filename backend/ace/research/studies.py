@@ -142,7 +142,7 @@ def _ll_change(res: dict) -> str:
 
 def _verdict(res: dict, thresh: float = 0.0005) -> tuple[bool, str]:
     sig = res["ci95"][0] > 0
-    if sig and res["improvement"] >= thresh:
+    if res["ci95"][0] >= thresh:  # even the conservative end of the CI clears the threshold
         return True, "material"
     if sig:
         return True, "statistically detectable but tiny"

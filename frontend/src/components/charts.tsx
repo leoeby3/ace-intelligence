@@ -95,7 +95,7 @@ export function LeaderboardBars({ rows, metric = "log_loss" }: { rows: { model: 
       <BarChart data={data} layout="vertical" margin={{ top: 0, right: 40, left: 40, bottom: 0 }}>
         <CartesianGrid {...GRID} horizontal={false} />
         <XAxis type="number" domain={[Math.max(0, lo - pad), hi + pad]} {...AXIS} tickFormatter={(v: number) => (metric === "accuracy" ? `${(v * 100).toFixed(1)}%` : v.toFixed(3))} />
-        <YAxis type="category" dataKey="model" {...AXIS} width={130} tick={{ fill: "#b9c3d1", fontSize: 11.5 }} />
+        <YAxis type="category" dataKey="model" {...AXIS} interval={0} width={130} tick={{ fill: "#b9c3d1", fontSize: 11.5 }} />
         <Tooltip {...TT} formatter={(v: unknown) => [metric === "accuracy" ? `${(Number(v) * 100).toFixed(2)}%` : Number(v).toFixed(4), metric]} />
         <Bar dataKey="v" radius={[0, 4, 4, 0]} barSize={14}>
           {data.map((d) => (
@@ -130,7 +130,7 @@ export function HBar({ data, valueFmt = (v: number) => v.toFixed(3), height }: {
       <BarChart data={data} layout="vertical" margin={{ top: 0, right: 30, left: 10, bottom: 0 }}>
         <CartesianGrid {...GRID} horizontal={false} />
         <XAxis type="number" {...AXIS} tickFormatter={valueFmt} />
-        <YAxis type="category" dataKey="name" {...AXIS} width={150} tick={{ fill: "#b9c3d1", fontSize: 11 }} />
+        <YAxis type="category" dataKey="name" {...AXIS} interval={0} width={150} tick={{ fill: "#b9c3d1", fontSize: 11 }} />
         <Tooltip {...TT} formatter={(v: unknown) => valueFmt(Number(v))} />
         <ReferenceLine x={0} stroke="#3a475b" />
         <Bar dataKey="value" radius={3} barSize={12}>

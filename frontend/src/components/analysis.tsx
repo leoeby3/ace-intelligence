@@ -47,13 +47,13 @@ export function MatchAnalysis({ a, p1, p2, components, meta }: { a: Analysis; p1
             </div>
             <p className="mt-4 text-[13.5px] leading-relaxed text-ink-300">
               Predicted winner: <span className="font-semibold text-white">{winner}</span>. {a.advantages?.[0] ? `${a.advantages[0].text}.` : ""}{" "}
-              Model agreement {pct(a.model_agreement, 0)}; upset probability {pct(a.upset_probability)}.
+              Model agreement {pct(a.model_agreement, 0)}; upset probability (the lower-ranked player wins) {pct(a.upset_probability)}.
             </p>
             {meta && <div className="mt-3 text-[11.5px] text-ink-500">{meta}</div>}
           </div>
           <div className="grid grid-cols-2 gap-3 self-start">
             <MiniStat label="Model agreement" value={pct(a.model_agreement, 0)} />
-            <MiniStat label="Upset probability" value={pct(a.upset_probability)} tone={a.upset_probability > 0.35 ? "warn" : undefined} />
+            <MiniStat label="Upset prob. (lower-ranked wins)" value={pct(a.upset_probability)} tone={a.upset_probability > 0.35 ? "warn" : undefined} />
             <MiniStat label="Expected sets" value={fx(a.sets?.expected_sets, 2)} />
             <MiniStat label="Deciding set" value={pct(a.sets?.p_decider)} />
             <MiniStat label="Expected games" value={fx(a.sets?.expected_games, 1)} />
