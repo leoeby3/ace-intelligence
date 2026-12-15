@@ -9,3 +9,4 @@ node_modules/
 frontend/out/
 *.log
 .venv/
+catboost_info/

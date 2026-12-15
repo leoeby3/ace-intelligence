@@ -265,7 +265,7 @@ class CatBoostModel(MLModel):
     def make(self):
         from catboost import CatBoostClassifier
         return CatBoostClassifier(iterations=400, depth=6, learning_rate=0.05, l2_leaf_reg=5,
-                                  verbose=0, thread_count=8, random_seed=7)
+                                  verbose=0, thread_count=8, random_seed=7, allow_writing_files=False)
 
 
 class RandomForestModel(MLModel):

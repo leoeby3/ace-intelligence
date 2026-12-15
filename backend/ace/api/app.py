@@ -203,9 +203,10 @@ def players(tour: str = "atp", q: str | None = None, limit: int = 100):
     d["grass"] = st.map(lambda s: s["surface_elo"]["Grass"])
     d["last_match"] = st.map(lambda s: s["last_match_day"])
     d["tour_main_n"] = st.map(lambda s: s["tour_main_n"])
+    last = pd.to_datetime(d["last_match"])
+    d["days_inactive"] = (last.max() - last).dt.days
     if not q:
-        recent = pd.to_datetime(d["last_match"]) >= pd.to_datetime(d["last_match"]).max() - pd.Timedelta(days=120)
-        d = d[recent & (d["tour_main_n"] >= 5)]
+        d = d[(d["days_inactive"] <= 365) & (d["tour_main_n"] >= 5)]
     d = d.sort_values("elo", ascending=False).head(limit)
     d["elo_rank"] = range(1, len(d) + 1)
     return records(d.drop(columns=["state"]))
