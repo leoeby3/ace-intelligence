@@ -14,9 +14,12 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
 from ace.backtest.metrics import ece, metrics
+from ace.config import get_logger
 from ace.features.dataset import artifact_dir, load_features
 from ace.models.features import build_matrix
 from ace.models.library import logit
+
+log = get_logger(__name__)
 
 EPS = 1e-4
 
@@ -467,6 +470,26 @@ def study_weakness_scan(tour: str) -> Finding:
     seg("hot form (+2 wins above exp., 90d)", (d["p1_poe90"] >= 2).to_numpy(), (d["p2_poe90"] >= 2).to_numpy(), "≥2 wins above Elo expectation in 90 days")
     seg("ranking favourite", (d["p1_rank"] < d["p2_rank"]).to_numpy(), (d["p2_rank"] < d["p1_rank"]).to_numpy(), "Better official ranking")
     seg("low-data player (<40 matches)", (d["p1_elo_n"] < 40).to_numpy(), (d["p2_elo_n"] < 40).to_numpy(), "Fewer than 40 rated matches")
+    try:  # situations from the external data (availability, travel, conditions); skipped if not built yet
+        from ace.research.external_studies import external
+        e = d[["match_id"]].merge(external(tour), on="match_id", how="left", suffixes=("_x", ""))
+        g = lambda c, default=np.nan: pd.to_numeric(e[c], errors="coerce").fillna(default).to_numpy() if c in e else np.full(len(e), default)
+        inj = lambda sd: (g(f"{sd}_layoff_after_retwo", 0) == 1) & (g(f"{sd}_days_played_since_return", 1e4) <= 3)
+        lay = lambda sd: (g(f"{sd}_layoff_days", 0) >= 120) & (g(f"{sd}_days_played_since_return", 1e4) <= 3)
+        jet = lambda sd: (g(f"{sd}_tz_shift_h", 0) >= 6) & (g(f"{sd}_days_at_event", 99) <= 1)
+        far = lambda sd: (g(f"{sd}_travel_km", 0) >= 5000) & (g(f"{sd}_days_at_event", 99) <= 1)
+        rw = lambda sd: (g(f"{sd}_retwo_365", 0) >= 3)
+        seg("back from injury (first 3 match-days)", inj("p1"), inj("p2"), "First matches after a layoff that followed a retirement/walkover")
+        seg("back from 4+ month layoff", lay("p1"), lay("p2"), "First matches after ≥120 days out (off-season discounted)")
+        seg("jet lag 6h+ (first day at event)", jet("p1"), jet("p2"), "Time-zone shift ≥6h from the previous event, first day")
+        seg("long trip 5000km+ (first day)", far("p1"), far("p2"), "≥5,000 km from the previous event, first day")
+        seg("injury-prone (3+ ret/w.o. in 365d)", rw("p1"), rw("p2"), "≥3 retirements or walkovers in the past year")
+        hot = g("tmax") >= 32
+        if np.isfinite(g("tmax")).mean() >= 0.2:
+            heat = lambda sd: hot & (g(f"{sd}_heat_skill", 0) > 0.03)
+            seg("heat-tolerant player in 32°C+", heat("p1"), heat("p2"), "Positive past record in heat, on a ≥32°C day")
+    except Exception as ex:  # the scan must still run on the core segments
+        log.warning("weakness scan: external segments skipped (%s)", ex)
     # Benjamini-Hochberg
     pv = np.array([s["p_value"] for s in segs])
     order = np.argsort(pv)

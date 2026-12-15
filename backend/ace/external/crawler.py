@@ -29,7 +29,12 @@ def _news():
 def _fixtures():
     from ace.ingest.espn import discover
     from ace.learning.evaluate import grade
-    return {"fixtures": discover(), "graded": grade()}
+    from ace.learning.live_gate import run_gate
+    from ace.predict.service import predict_upcoming
+    out = {"fixtures": discover(), "graded": grade()}
+    out["live_gate"] = run_gate()  # promote a version only if it clearly beat the champion on live matches
+    out["new_predictions"] = predict_upcoming()
+    return out
 
 
 def _weather():

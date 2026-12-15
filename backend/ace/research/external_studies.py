@@ -162,7 +162,18 @@ def study_travel(tour: str) -> Finding:
         tour, ["travel", "jet lag"])
 
 
+MIN_WEATHER_COVERAGE = 0.2
+
+
 def study_conditions(tour: str) -> Finding:
+    cov0 = float(external(tour)["tmax"].notna().mean())
+    if cov0 < MIN_WEATHER_COVERAGE:  # no verdict without data: "no effect" would be a fabricated finding
+        return Finding(
+            "weather_conditions", "Do heat, wind and altitude change outcomes, or favour particular players?", "",
+            "", {"weather_coverage": cov0, "insufficient_data": True},
+            f"Not tested yet: weather is available for only {cov0:.0%} of matches (the station download is still "
+            f"running). The study runs once coverage reaches {MIN_WEATHER_COVERAGE:.0%}.",
+            None, "Wait for the weather collector.", "", tour, ["weather", "insufficient-data"])
     vs_elo, vs_all, f = _both_tests(tour, "conditions")
     out = ~f["indoor"].astype(bool)
     pe = 1 / (1 + 10 ** (-f["x_d_blend"] / 400))

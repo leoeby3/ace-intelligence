@@ -358,3 +358,15 @@ crawl_log = Table(
     Column("bytes", Integer),
     Column("note", Text),
 )
+
+# Shadow forecasts: other model versions (previous champion, latest challenger) score every live match too,
+# so each version builds a live track record on the same matches; the live gate promotes/demotes on it.
+shadow_predictions = Table(
+    "shadow_predictions", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("created_at", DateTime(timezone=True), server_default=func.now()),
+    Column("prediction_id", Integer, ForeignKey("predictions.id"), index=True),
+    Column("model_version_id", Integer, index=True),
+    Column("prob_p1", Float, nullable=False),
+    UniqueConstraint("prediction_id", "model_version_id", name="uq_shadow"),
+)

@@ -292,6 +292,12 @@ def predict_upcoming(horizon_days: int = 10) -> int:
                              "tkey": ctx.get("matched") or tourney_key(r.tournament), "venue": r.venue, **ctx})
         df = build_rows(tour, fixtures)
         vid, sc = score(tour, df)
+        try:  # other model versions forecast the same matches in shadow (live competition)
+            from ace.learning.live_gate import shadow_scores
+            shadows = shadow_scores(tour, vid, sc["df"])
+        except Exception as e:
+            log.warning("shadow scoring skipped: %s", e)
+            shadows = {}
         with eng_db.begin() as conn:
             for i, r in enumerate(g.itertuples()):
                 exists = conn.execute(text("""SELECT 1 FROM predictions WHERE upcoming_id=:u AND model_version_id=:v
@@ -302,7 +308,7 @@ def predict_upcoming(horizon_days: int = 10) -> int:
                 a = analyse(i, sc, (r.p1_name, r.p2_name), fixtures[i])
                 feats = {k: sc["df"].iloc[i].get(k) for k in FEATURE_KEEP if k in sc["df"].columns}
                 feats["markov_p1"] = float(sc["markov_p1"][i])
-                conn.execute(insert(schema.predictions).values(
+                pred_id = conn.execute(insert(schema.predictions).values(
                     upcoming_id=r.id, model_version_id=vid, tour=tour, p1_id=r.p1_id, p2_id=r.p2_id,
                     p1_name=r.p1_name, p2_name=r.p2_name, prob_p1=a["probability"], confidence=a["confidence"],
                     uncertainty=a["uncertainty"],
@@ -311,7 +317,11 @@ def predict_upcoming(horizon_days: int = 10) -> int:
                     data_as_of=jsonable({"data_cutoff": sc["data_as_of"],
                                          "engine_last_match_day": str(pd.Timestamp.fromordinal(engine(tour).last_day).date()),
                                          "generated_at": datetime.now(timezone.utc).isoformat(),
-                                         "fixture_source": "espn", "fixture_updated_at": str(r.updated_at)})))
+                                         "fixture_source": "espn", "fixture_updated_at": str(r.updated_at)}))
+                    .returning(schema.predictions.c.id)).scalar_one()
+                if shadows:
+                    from ace.learning.live_gate import store_shadows
+                    store_shadows(conn, pred_id, {v: p[i] for v, p in shadows.items()})
                 n += 1
     log_event("predict", "upcoming", {"new_predictions": n})
     log.info("stored %d new predictions", n)

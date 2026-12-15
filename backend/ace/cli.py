@@ -15,6 +15,7 @@
   ace retrain                 ingest + features + backtest + train + research (weekly)
   ace serve                   run the API on :8000
   ace crawl [--once] [--job J]  external-data collector: news, fixtures, weather, venues, availability
+  ace status [--out PATH]     write a markdown status report (default docs/STATUS.md)
 """
 from __future__ import annotations
 
@@ -53,6 +54,8 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("crawl")
     p.add_argument("--once", action="store_true", help="run the jobs that are due, then exit")
     p.add_argument("--job", action="append", help="limit to a job (repeatable); implies running it now")
+    p = sub.add_parser("status")
+    p.add_argument("--out", default="../docs/STATUS.md")
     p = sub.add_parser("serve")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--host", default="0.0.0.0")
@@ -106,15 +109,30 @@ def main(argv: list[str] | None = None) -> int:
         from ace.ingest.pipeline import run
         run(offline=a.offline)
         build_features()
+        _refresh_external()
         _backtest()
         _train()
         from ace.research.agent import run_all
         run_all()
         _daily()
+    elif a.cmd == "status":
+        from pathlib import Path
+        from ace.learning.status import build
+        Path(a.out).write_text(build())
+        print(f"wrote {a.out}")
     elif a.cmd == "serve":
         import uvicorn
         uvicorn.run("ace.api.app:app", host=a.host, port=a.port)
     return 0
+
+
+def _refresh_external():
+    """Re-derive venues, availability history and conditions from the new results, and drop cached feature files."""
+    from ace.external.crawler import run_due
+    from ace.features.dataset import artifact_dir
+    print(json.dumps(run_due(only=["venues", "availability"], force=True), default=str)[:2000])
+    for f in ["external_per_player.parquet", "external_atp.parquet", "external_wta.parquet"]:
+        (artifact_dir() / f).unlink(missing_ok=True)
 
 
 def _backtest():
