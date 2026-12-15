@@ -286,6 +286,17 @@ def build(sack_matches: pd.DataFrame, sack_players: pd.DataFrame,
         m = s
 
     m, vrep = validate(m)
+    # ATP Grand Slam main draws are always best-of-5 (the source records 3 on a few RET/W-O rows)
+    fix_bo = (m["tour"] == "atp") & (m["level_group"] == "slam") & (m["best_of"] != 5)
+    m.loc[fix_bo, "best_of"] = 5
+    vrep["atp_slam_best_of_corrected"] = int(fix_bo.sum())
+    # dates within an event must not decrease with the round (exact dates merged from the odds
+    # source occasionally put a semi-final before its quarter-final)
+    order = m.sort_values(["tourney_uid", "round_order", "match_date"], kind="mergesort").index
+    cm = m.loc[order].groupby("tourney_uid")["match_date"].cummax()
+    moved = cm != m.loc[order, "match_date"]
+    m.loc[order, "match_date"] = cm
+    vrep["dates_raised_to_round_order"] = int(moved.sum())
     quality["validation"] = vrep
     m["is_tour_main"] = m["level_group"].isin(["slam", "masters", "tour", "finals"])
     m = m.sort_values(["match_date", "tourney_date", "tourney_uid", "round_order", "match_num"],
