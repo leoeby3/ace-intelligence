@@ -36,7 +36,17 @@ def prepare(tour: str) -> pd.DataFrame:
     f = load_features(tour)
     f = f[f["outcome_type"] != "wo"].copy()
     f["markov_p1"] = markov_probs(f)
+    f = attach_external(f)
     return f.reset_index(drop=True)
+
+
+def attach_external(f: pd.DataFrame) -> pd.DataFrame:
+    """Join point-in-time injury/availability and travel columns (cached per build of the match table)."""
+    from ace.external.features import attach, per_player
+    path = artifact_dir() / "external_per_player.parquet"
+    if not path.exists():
+        per_player().to_parquet(path)
+    return attach(f, pd.read_parquet(path))
 
 
 def run_tour(tour: str, models_filter: list[str] | None = None, last_year: int | None = None) -> dict:

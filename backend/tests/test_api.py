@@ -25,5 +25,5 @@ def test_player_profile_and_search(client):
 
 
 def test_research_ask_unrouted_is_honest(client):
-    r = client.post("/api/research/ask", json={"question": "what is the weather on mars"}).json()
+    r = client.post("/api/research/ask", json={"question": "what is the capital city of france"}).json()
     assert r["answered"] is False

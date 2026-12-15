@@ -275,9 +275,12 @@ def player(pid: int):
                                   percentile(refs["ace"], f["ace_rate"]), f["stat_w"])
         except Exception as e:
             log.warning("style failed: %s", e)
+    events = read_sql("""SELECT event_date, event_type, body_part, detail, source, source_ref, confidence
+                         FROM player_events WHERE player_id = :i ORDER BY event_date DESC LIMIT 60""", {"i": pid})
     return {"player": records(p)[0], "state": jsonable(state), "as_of": str(s["as_of"].iloc[0]) if len(s) else None,
             "rating_history": records(hist), "recent_matches": records(recent), "surface_splits": records(splits),
-            "yearly": records(yearly) if isinstance(yearly, pd.DataFrame) else [], "style": jsonable(style)}
+            "yearly": records(yearly) if isinstance(yearly, pd.DataFrame) else [], "style": jsonable(style),
+            "availability_events": records(events)}
 
 
 # ------------------------------------------------------------------ tournaments
@@ -404,3 +407,43 @@ def data_quality():
     log_ = read_sql("SELECT at, component, event, detail FROM update_log ORDER BY id DESC LIMIT 30")
     return {"report": records(rep)[0] if len(rep) else None, "ingest_runs": records(runs), "files": records(files),
             "coverage": records(cov), "entity_resolution": records(aliases), "update_log": records(log_)}
+
+
+@app.get("/api/external/status")
+@cached(60)
+def external_status():
+    """What the external-data collector has gathered, and when each job last ran."""
+    q = lambda s: read_sql(s)  # noqa: E731
+    counts = q("""SELECT
+        (SELECT count(*) FROM venues) AS venues,
+        (SELECT count(*) FROM tourney_venues) AS events_with_venue,
+        (SELECT count(DISTINCT (tour, tourney_id)) FROM matches WHERE level_group <> 'team') AS events,
+        (SELECT count(*) FROM weather_stations WHERE status = 'ok') AS stations_ok,
+        (SELECT count(*) FROM weather_stations WHERE status = 'pending') AS stations_pending,
+        (SELECT count(*) FROM weather_daily) AS weather_days,
+        (SELECT count(*) FROM match_conditions) AS matches_with_venue,
+        (SELECT count(tmax) FROM match_conditions) AS matches_with_weather,
+        (SELECT count(*) FROM news_articles) AS news_articles,
+        (SELECT count(*) FROM crawl_log WHERE at > now() - interval '24 hours') AS requests_24h""")
+    events = q("SELECT source, event_type, count(*) AS n, max(event_date) AS latest FROM player_events GROUP BY 1, 2 ORDER BY 1, 2")
+    jobs = q("""SELECT DISTINCT ON (detail->>'job') detail->>'job' AS job, at, event, detail->'seconds' AS seconds,
+                       detail->'result' AS result FROM update_log WHERE component = 'crawler'
+                ORDER BY detail->>'job', at DESC""")
+    hosts = q("""SELECT split_part(split_part(url, '://', 2), '/', 1) AS host, count(*) AS requests,
+                        sum(CASE WHEN status = 200 THEN 1 ELSE 0 END) AS ok, max(at) AS last
+                 FROM crawl_log GROUP BY 1 ORDER BY 2 DESC""")
+    return {"counts": records(counts)[0], "player_events": records(events), "jobs": records(jobs), "hosts": records(hosts)}
+
+
+@app.get("/api/external/news")
+@cached(60)
+def external_news(limit: int = Query(100, le=500), injury_only: bool = False):
+    arts = read_sql("""SELECT id, provider, published_at, headline, description, url, tags FROM news_articles
+                       ORDER BY published_at DESC NULLS LAST LIMIT :n""", {"n": limit})
+    if injury_only and len(arts):
+        arts = arts[arts["tags"].map(lambda t: bool(t and (t.get("injury") or t.get("withdrawal"))))]
+    ev = read_sql("""SELECT e.event_date, e.event_type, e.body_part, e.detail, e.source, e.source_ref, e.player_id,
+                            p.full_name, e.confidence
+                     FROM player_events e JOIN players p ON p.id = e.player_id
+                     WHERE e.source <> 'match_records' ORDER BY e.event_date DESC LIMIT 200""")
+    return {"articles": records(arts), "reports": records(ev)}

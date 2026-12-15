@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { ChevronDown, Send } from "lucide-react";
 import { useMemo, useState } from "react";
 import { TrendChart } from "@/components/charts";
-import { Badge, Empty, ErrorBox, PageHeader, Panel, Skeleton, Tabs } from "@/components/ui";
+import { Badge, Empty, ErrorBox, PageHeader, Panel, PlayerLink, Skeleton, Stat, Tabs } from "@/components/ui";
 import { api, fmtTime, pct, useApi } from "@/lib/api";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -15,19 +15,22 @@ const EXAMPLES = [
   "Does fatigue from long matches matter?",
   "Which matches are the models most uncertain about?",
   "Where are the models weakest?",
+  "Do injuries and layoffs matter?",
+  "Does jet lag affect results?",
+  "Does heat or wind change outcomes?",
 ];
 
 export default function Research() {
-  const [tab, setTab] = useState<"findings" | "data">("findings");
+  const [tab, setTab] = useState<"findings" | "external" | "data">("findings");
   return (
     <div className="space-y-5">
       <PageHeader
         kicker="Research Center"
         title="Autonomous research programme"
         desc="Each study states a hypothesis, tests it on out-of-sample data with an explicit method and significance test, and records a conclusion, a recommendation and its limitations — including null results. Multiple-comparison control (Benjamini–Hochberg) is applied where many slices are scanned."
-        right={<Tabs value={tab} onChange={setTab} items={[{ value: "findings", label: "Findings" }, { value: "data", label: "Data quality" }]} />}
+        right={<Tabs value={tab} onChange={setTab} items={[{ value: "findings", label: "Findings" }, { value: "external", label: "External data" }, { value: "data", label: "Data quality" }]} />}
       />
-      {tab === "findings" ? <Findings /> : <DataQuality />}
+      {tab === "findings" ? <Findings /> : tab === "external" ? <ExternalData /> : <DataQuality />}
     </div>
   );
 }
@@ -307,6 +310,163 @@ function DataQuality() {
           </ul>
         </Panel>
       </div>
+    </div>
+  );
+}
+
+
+const EVENT_LABEL: Record<string, string> = {
+  news_withdrawal: "Withdrawal",
+  news_injury: "Injury / illness",
+  news_return: "Comeback",
+  retired: "Retired in match",
+  walkover: "Walkover given",
+  layoff_return: "Return from layoff",
+};
+
+function ExternalData() {
+  const st = useApi<any>("/external/status");
+  const news = useApi<any>("/external/news?limit=60");
+  if (st.error) return <ErrorBox error={st.error} />;
+  if (st.loading || !st.data) return <Skeleton h={500} />;
+  const c = st.data.counts;
+  const n = (v: number) => Number(v ?? 0).toLocaleString();
+  return (
+    <div className="space-y-5">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat label="Venues located" value={n(c.venues)} sub={`${n(c.events_with_venue)} of ${n(c.events)} events (GeoNames)`} />
+        <Stat label="Weather stations" value={n(c.stations_ok)} sub={`${n(c.stations_pending)} still queued · ${n(c.weather_days)} station-days (Meteostat)`} />
+        <Stat label="Matches with weather" value={n(c.matches_with_weather)} sub={`${n(c.matches_with_venue)} matches with a located venue`} />
+        <Stat label="News articles" value={n(c.news_articles)} sub={`${n(c.requests_24h)} polite requests in the last 24 h`} />
+      </div>
+      <div className="grid gap-5 xl:grid-cols-2">
+        <Panel title="Injury, withdrawal & comeback reports" subtitle="Linked only when a player's full name and the injury/withdrawal term are in the same sentence. Shown on forecasts and used to lower confidence; not yet used to change probabilities (see the news study).">
+          {news.loading || !news.data ? (
+            <Skeleton h={200} />
+          ) : news.data.reports.length === 0 ? (
+            <Empty title="No linked reports yet">The collector polls ESPN and BBC every 30 minutes.</Empty>
+          ) : (
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Player</th>
+                  <th>Type</th>
+                  <th>Report</th>
+                </tr>
+              </thead>
+              <tbody>
+                {news.data.reports.map((r: any, i: number) => (
+                  <tr key={i}>
+                    <td className="num whitespace-nowrap text-ink-400">{r.event_date}</td>
+                    <td className="whitespace-nowrap"><PlayerLink id={r.player_id} name={r.full_name} /></td>
+                    <td className="whitespace-nowrap">
+                      <Badge tone={r.event_type === "news_return" ? "up" : "warn"}>{EVENT_LABEL[r.event_type] ?? r.event_type}{r.body_part ? ` · ${r.body_part}` : ""}</Badge>
+                    </td>
+                    <td className="text-[12px] text-ink-300">
+                      {r.source_ref?.startsWith("http") ? <a className="hover:text-white" href={r.source_ref} target="_blank" rel="noreferrer">{r.detail}</a> : r.detail}
+                      <span className="ml-1 text-ink-500">[{r.source}]</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </Panel>
+        <div className="space-y-5">
+          <Panel title="Availability history (all players)" subtitle="Reconstructed from every recorded match, plus news reports">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Event</th>
+                  <th className="text-right">Count</th>
+                  <th className="text-right">Latest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {st.data.player_events.map((r: any, i: number) => (
+                  <tr key={i}>
+                    <td>{r.source}</td>
+                    <td>{EVENT_LABEL[r.event_type] ?? r.event_type}</td>
+                    <td className="num text-right">{n(r.n)}</td>
+                    <td className="num text-right text-ink-400">{r.latest}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
+          <Panel title="Collector jobs" subtitle="ace crawl: each job runs on its own schedule and resumes after restarts">
+            {st.data.jobs.length === 0 ? (
+              <p className="text-ink-400">No scheduled runs recorded yet.</p>
+            ) : (
+              <table className="data">
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>Last run</th>
+                    <th>Status</th>
+                    <th className="text-right">Seconds</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {st.data.jobs.map((j: any) => (
+                    <tr key={j.job}>
+                      <td>{j.job}</td>
+                      <td className="text-ink-400">{fmtTime(j.at)}</td>
+                      <td><Badge tone={j.event === "job_done" ? "up" : "down"}>{j.event === "job_done" ? "ok" : "failed"}</Badge></td>
+                      <td className="num text-right">{j.seconds}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </Panel>
+          <Panel title="Sources contacted" subtitle="Every request is logged; robots.txt and per-host rate limits are enforced">
+            <table className="data">
+              <thead>
+                <tr>
+                  <th>Host</th>
+                  <th className="text-right">Requests</th>
+                  <th className="text-right">OK</th>
+                  <th className="text-right">Last</th>
+                </tr>
+              </thead>
+              <tbody>
+                {st.data.hosts.map((h: any) => (
+                  <tr key={h.host}>
+                    <td>{h.host}</td>
+                    <td className="num text-right">{n(h.requests)}</td>
+                    <td className="num text-right">{n(h.ok)}</td>
+                    <td className="text-right text-ink-400">{fmtTime(h.last)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Panel>
+        </div>
+      </div>
+      <Panel title="Latest tennis news" subtitle="Headline, summary and link only; article text is scanned for tags but not stored">
+        {news.loading || !news.data ? (
+          <Skeleton h={200} />
+        ) : (
+          <ul className="divide-y divide-ink-800">
+            {news.data.articles.slice(0, 30).map((a: any) => (
+              <li key={a.id} className="py-2.5">
+                <div className="flex items-center gap-2 text-[11px] text-ink-500">
+                  <span>{fmtTime(a.published_at)}</span>
+                  <span>· {a.provider}</span>
+                  {a.tags?.injury && <Badge tone="warn">injury</Badge>}
+                  {a.tags?.withdrawal && <Badge tone="warn">withdrawal</Badge>}
+                  {a.tags?.return && <Badge tone="up">comeback</Badge>}
+                </div>
+                <a href={a.url} target="_blank" rel="noreferrer" className="mt-0.5 block text-[13.5px] text-ink-100 hover:text-white">{a.headline}</a>
+                {a.description && <p className="text-[12px] text-ink-400">{a.description}</p>}
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }

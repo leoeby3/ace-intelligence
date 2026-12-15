@@ -88,6 +88,13 @@ def build_rows(tour: str, fixtures: list[dict]) -> pd.DataFrame:
     df = pd.DataFrame(rows)
     if len(df):
         df = add_bio(df, players())
+        try:
+            from ace.external.features import serving_values
+            ext = serving_values([{**fx, "tour": tour} for fx in fixtures])
+            for c in ext.columns:
+                df[c] = ext[c].to_numpy()
+        except Exception as e:  # missing external data must never block a forecast (features become 0)
+            log.warning("external serving values failed: %s", e)
     return df
 
 

@@ -6,6 +6,15 @@ import { RatingChart, TrendChart } from "@/components/charts";
 import { Badge, ErrorBox, KV, Panel, Skeleton, Stat, SurfaceDot } from "@/components/ui";
 import { SURFACE_COLOR, fmtDate, pct, signed, useApi } from "@/lib/api";
 
+const AVAIL_LABEL: Record<string, string> = {
+  retired: "Retired in match",
+  walkover: "Walkover given",
+  layoff_return: "Return from layoff",
+  news_injury: "Injury / illness",
+  news_withdrawal: "Withdrawal",
+  news_return: "Comeback",
+};
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 export function PlayerView({ id }: { id: string }) {
@@ -124,6 +133,44 @@ export function PlayerView({ id }: { id: string }) {
           )}
         </Panel>
       </div>
+
+      <Panel title="Availability & injury history" subtitle="Retirements, walkovers and layoffs from match records; injury/withdrawal reports from the news (last 60 events)">
+        {data.availability_events?.length ? (
+          <table className="data">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Event</th>
+                <th>Detail</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.availability_events.map((e: any, i: number) => (
+                <tr key={i}>
+                  <td className="num whitespace-nowrap text-ink-400">{e.event_date}</td>
+                  <td className="whitespace-nowrap">
+                    <Badge tone={e.event_type === "news_return" ? "up" : e.event_type === "layoff_return" ? "muted" : "warn"}>
+                      {AVAIL_LABEL[e.event_type] ?? e.event_type}
+                      {e.body_part ? ` · ${e.body_part}` : ""}
+                    </Badge>
+                  </td>
+                  <td className="text-[12px] text-ink-300">
+                    {e.source_ref?.startsWith("http") ? (
+                      <a href={e.source_ref} target="_blank" rel="noreferrer" className="hover:text-white">{e.detail}</a>
+                    ) : (
+                      e.detail
+                    )}
+                  </td>
+                  <td className="text-ink-500">{e.source === "match_records" ? "match records" : e.source}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        ) : (
+          <p className="text-ink-400">No retirements, walkovers, layoffs or injury reports on record.</p>
+        )}
+      </Panel>
 
       <Panel title="Recent matches">
         <table className="data">

@@ -75,6 +75,10 @@ def build_matrix(df: pd.DataFrame) -> pd.DataFrame:
     X["big_serve_x_speed"] = (df["p1_ace_rate"] - df["p2_ace_rate"]) * df["speed_idx"] * 10
     X["lefty_vs_righty"] = df["p1_lefty"] * (1 - df["p2_lefty"]) - df["p2_lefty"] * (1 - df["p1_lefty"])
     X["height_x_grass"] = X["d_height"] * (df["surface"] == "Grass")
+    # external factors: injury/availability history and travel (antisymmetric; zeros when unavailable)
+    from ace.external.features import derive
+    for k, v in derive(df).items():
+        X[f"ext_{k}"] = v
     # context (symmetric)
     X["surf_clay"] = (df["surface"] == "Clay").astype(float)
     X["surf_grass"] = (df["surface"] == "Grass").astype(float)

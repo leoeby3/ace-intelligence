@@ -56,3 +56,21 @@ def test_availability_point_in_time(db):
     for r in rets.itertuples():
         row = A.loc[(r.match_id, r.player_id)]
         assert not (row["days_since_retwo"] == 0)  # the retirement itself is not 'before' the match
+
+
+def test_serving_matches_training(db):
+    """Live (serving) availability values equal the training values for the same match."""
+    import numpy as np
+    from ace.external.features import RAW, _long_form, per_player, serving_values
+    m = __import__("ace.db.session", fromlist=["read_sql"]).read_sql(
+        """SELECT id, winner_id, loser_id, match_date, tourney_name FROM matches
+           WHERE level_group = 'tour' AND match_date BETWEEN '2019-03-01' AND '2019-03-31' ORDER BY id LIMIT 6""")
+    ids = list(set(m["winner_id"]) | set(m["loser_id"]))
+    train = per_player(_long_form(ids)).set_index(["match_id", "player_id"])
+    fx = [{"p1_id": r.winner_id, "p2_id": r.loser_id, "date": r.match_date, "tournament": r.tourney_name} for r in m.itertuples()]
+    live = serving_values(fx)
+    for i, r in enumerate(m.itertuples()):
+        for side, pid in (("p1", r.winner_id), ("p2", r.loser_id)):
+            for c in ["days_since_retwo", "retwo_365", "layoff_days", "days_played_since_return", "layoff_after_retwo"]:
+                a, b = train.loc[(r.id, pid), c], live.iloc[i][f"{side}_{c}"]
+                assert (np.isnan(a) and np.isnan(b)) or a == b, (r.id, side, c, a, b)

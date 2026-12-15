@@ -36,16 +36,21 @@ HOT_C, WINDY_KMH, HIGH_M = 30.0, 20.0, 700.0
 SHRINK_N = 20.0
 
 
-def _long_form() -> pd.DataFrame:
-    m = read_sql("""SELECT m.id AS match_id, m.tour, m.tourney_id, m.match_date, m.seq, m.winner_id, m.loser_id,
+def _long_form(player_ids: list[int] | None = None) -> pd.DataFrame:
+    where, params = "", None
+    if player_ids is not None:
+        where, params = "WHERE m.winner_id = ANY(:p) OR m.loser_id = ANY(:p)", {"p": [int(x) for x in player_ids]}
+    m = read_sql(f"""SELECT m.id AS match_id, m.tour, m.tourney_id, m.match_date, m.seq, m.winner_id, m.loser_id,
                            m.outcome_type, m.level_group, tv.venue_id, v.lat, v.lon, v.timezone
                     FROM matches m
                     LEFT JOIN tourney_venues tv ON tv.tour = m.tour AND tv.tourney_id = m.tourney_id
-                    LEFT JOIN venues v ON v.id = tv.venue_id""")
+                    LEFT JOIN venues v ON v.id = tv.venue_id {where}""", params)
     m["match_date"] = pd.to_datetime(m["match_date"]).astype("datetime64[ns]")
     w = m.rename(columns={"winner_id": "player_id", "loser_id": "opp_id"}).assign(won=1)
     lo = m.rename(columns={"loser_id": "player_id", "winner_id": "opp_id"}).assign(won=0)
     L = pd.concat([w, lo], ignore_index=True)
+    if player_ids is not None:
+        L = L[L["player_id"].isin(player_ids)]
     L = L[L["outcome_type"] != "def"]  # defaults are disciplinary, not availability
     return L.sort_values(["player_id", "match_date", "seq"]).reset_index(drop=True)
 
@@ -174,6 +179,96 @@ def _condition_skill(tour_rows: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+RAW = ["days_since_retwo", "retwo_365", "layoff_days", "days_played_since_return", "layoff_after_retwo",
+       "travel_km", "tz_shift_h", "days_between_events", "days_at_event"]
+DERIVED = ["retwo_recent", "retwo_365", "returning", "injury_return", "travel", "jetlag"]
+
+
+def derive(df: pd.DataFrame) -> dict[str, pd.Series]:
+    """Model features from raw per-player columns (p1_*, p2_*); antisymmetric; zeros when raw is missing.
+    The single definition used by the studies, model training and live forecasts."""
+    def col(side, name, default):
+        c = f"{side}_{name}"
+        return pd.to_numeric(df[c], errors="coerce").fillna(default) if c in df else pd.Series(default, index=df.index, dtype=float)
+
+    def recent_retwo(s):  # decays over ~3 months; 0 when no retirement/walkover on record
+        return np.exp(-col(s, "days_since_retwo", 1e4) / 90.0)
+
+    def returning(s):  # first ~10 match-days back from a layoff (off-season discounted) of >= 60 days
+        on = (col(s, "days_played_since_return", 1e4) <= 10).astype(float)
+        return on * np.log1p(col(s, "layoff_days", 0) / 30.0)
+
+    def fresh(s):  # first days at a new event, within 10 days of the previous one
+        return ((col(s, "days_at_event", 99) <= 4) & (col(s, "days_between_events", 99) <= 10)).astype(float)
+
+    out = {
+        "retwo_recent": recent_retwo("p1") - recent_retwo("p2"),
+        "retwo_365": col("p1", "retwo_365", 0) - col("p2", "retwo_365", 0),
+        "returning": returning("p1") - returning("p2"),
+        "injury_return": returning("p1") * col("p1", "layoff_after_retwo", 0)
+                         - returning("p2") * col("p2", "layoff_after_retwo", 0),
+        "travel": np.log1p(col("p1", "travel_km", 0) / 1000.0) * fresh("p1")
+                  - np.log1p(col("p2", "travel_km", 0) / 1000.0) * fresh("p2"),
+        "jetlag": col("p1", "tz_shift_h", 0) * fresh("p1") - col("p2", "tz_shift_h", 0) * fresh("p2"),
+    }
+    return out
+
+
+def per_player(L: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Raw external columns per (match_id, player_id), for every recorded match."""
+    L = _long_form() if L is None else L
+    a = _availability(L)
+    t = _travel(L)
+    return a.merge(t, on=["match_id", "player_id"], how="left")[["match_id", "player_id"] + RAW]
+
+
+def attach(feats: pd.DataFrame, per: pd.DataFrame) -> pd.DataFrame:
+    """Add p1_<raw>/p2_<raw> columns to a feature frame (training)."""
+    out = feats.drop(columns=[c for c in feats.columns if c[3:] in RAW and c[:3] in ("p1_", "p2_")])
+    for side in ("p1", "p2"):
+        p = per.rename(columns={c: f"{side}_{c}" for c in RAW}).rename(columns={"player_id": f"{side}_id"})
+        out = out.merge(p, on=["match_id", f"{side}_id"], how="left")
+    return out
+
+
+def serving_values(fixtures: list[dict]) -> pd.DataFrame:
+    """Raw external columns for upcoming fixtures, computed with the same code as training: each fixture
+    is appended to the players' history as a placeholder row and the history functions are re-run."""
+    from ace.external.venues import resolve
+    ids = sorted({int(fx[k]) for fx in fixtures for k in ("p1_id", "p2_id")})
+    L = _long_form(ids)
+    rows = []
+    for i, fx in enumerate(fixtures):
+        d = pd.Timestamp(fx.get("date") or pd.Timestamp.today().date())
+        v = None
+        try:
+            v = resolve(fx.get("tournament") or "", d.year, fx.get("venue"))
+        except Exception:
+            v = None
+        for side in ("p1", "p2"):
+            rows.append({"match_id": -(i + 1), "tour": fx.get("tour", "x"), "tourney_id": f"upcoming:{fx.get('tournament')}",
+                         "match_date": d, "seq": 1e9, "player_id": int(fx[f"{side}_id"]), "won": 1,
+                         "outcome_type": "complete", "lat": v["lat"] if v else np.nan, "lon": v["lon"] if v else np.nan,
+                         "timezone": v["timezone"] if v else None})
+    if not rows:
+        return pd.DataFrame()
+    up = pd.DataFrame(rows)
+    up["match_date"] = up["match_date"].astype("datetime64[ns]")
+    # the fixture's own event must not merge with a recorded event of the same name
+    LL = pd.concat([L, up], ignore_index=True).sort_values(["player_id", "match_date", "seq"]).reset_index(drop=True)
+    pp = per_player(LL)
+    pp = pp[pp["match_id"] < 0]
+    out = []
+    for i, fx in enumerate(fixtures):
+        r = {}
+        for side in ("p1", "p2"):
+            x = pp[(pp["match_id"] == -(i + 1)) & (pp["player_id"] == int(fx[f"{side}_id"]))]
+            for c in RAW:
+                r[f"{side}_{c}"] = x[c].iloc[0] if len(x) else np.nan
+        out.append(r)
+    return pd.DataFrame(out)
+
+
 def build(tour: str, feats: pd.DataFrame, L: pd.DataFrame | None = None,
           avail: pd.DataFrame | None = None, trav: pd.DataFrame | None = None) -> pd.DataFrame:
     """External features aligned to a tour's feature rows (match_id, p1_id, p2_id)."""
@@ -194,31 +289,9 @@ def build(tour: str, feats: pd.DataFrame, L: pd.DataFrame | None = None,
     f = pd.concat([f, _condition_skill(f)], axis=1)
     outdoor = ~f["indoor"].astype(bool)
 
-    def recent_retwo(s):  # decays over ~3 months; 0 when no retirement/walkover on record
-        return np.exp(-f[f"{s}_days_since_retwo"].fillna(1e4) / 90.0)
-
-    def returning(s):  # first ~10 match-days back from a layoff of >= 60 days
-        on = (f[f"{s}_days_played_since_return"] <= 10).fillna(False)
-        return on.astype(float) * np.log1p(f[f"{s}_layoff_days"].fillna(0) / 30.0)
-
-    def inj_return(s):
-        return returning(s) * f[f"{s}_layoff_after_retwo"].fillna(0)
-
-    def trav_km(s):  # only around arrival (first 5 days at the event, within 10 days of the last event)
-        fresh = (f[f"{s}_days_at_event"] <= 4) & (f[f"{s}_days_between_events"] <= 10)
-        return np.log1p(f[f"{s}_travel_km"].fillna(0) / 1000.0) * fresh.fillna(False)
-
-    def tz(s):
-        fresh = (f[f"{s}_days_at_event"] <= 4) & (f[f"{s}_days_between_events"] <= 10)
-        return f[f"{s}_tz_shift_h"].fillna(0) * fresh.fillna(False)
-
     x = pd.DataFrame({"match_id": f["match_id"]})
-    x["x_retwo_recent"] = recent_retwo("p1") - recent_retwo("p2")
-    x["x_retwo_365"] = f["p1_retwo_365"].fillna(0) - f["p2_retwo_365"].fillna(0)
-    x["x_returning"] = returning("p1") - returning("p2")
-    x["x_injury_return"] = inj_return("p1") - inj_return("p2")
-    x["x_travel"] = trav_km("p1") - trav_km("p2")
-    x["x_jetlag"] = tz("p1") - tz("p2")
+    for k, v in derive(f).items():
+        x["x_" + k] = v
     hot = ((f["tmax"] >= HOT_C) & outdoor).astype(float)
     windy = ((f["wspd"] >= WINDY_KMH) & outdoor).astype(float)
     high = (f["elevation_m"].fillna(0) >= HIGH_M).astype(float)
