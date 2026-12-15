@@ -241,6 +241,27 @@ class FeatureEngine:
             sa, sb = sb, sa
         return {"h2h_n": aw + bw, "h2h_a_wins": aw, "h2h_resid": resid, "h2h_s_n": sa + sb, "h2h_s_a_wins": sa}
 
+    def match_row(self, p1: int, p2: int, *, surface: str, day: int, tkey: str, best_of: int,
+                  level_group: str, round_: str, round_order: float, indoor: bool) -> dict:
+        """Pre-match feature snapshot for p1 vs p2 (identical for history and live use)."""
+        f1 = self.player_features(p1, surface, day, tkey)
+        f2 = self.player_features(p2, surface, day, tkey)
+        pr = self.pair_features(p1, p2, surface, day)
+        s1, s2 = self.ps(p1), self.ps(p2)
+        sp, sp_n = self.speed_index(tkey)
+        row = {
+            "surface": surface, "indoor": bool(indoor), "level_group": level_group,
+            "best_of": int(best_of), "round": round_, "round_order": float(round_order),
+            "p1_id": int(p1), "p2_id": int(p2),
+            "speed_idx": sp, "speed_n": sp_n, "surf_spw": self.surface_spw(surface, day),
+            "p1_serve_prob": self.serve_prob(s1, s2, surface, tkey, day),
+            "p2_serve_prob": self.serve_prob(s2, s1, surface, tkey, day),
+        }
+        row.update(flatten("p1_", f1))
+        row.update(flatten("p2_", f2))
+        row.update(pr)
+        return row
+
     # ------------------------------------------------------------------ update
     def update(self, w: int, l: int, *, day: int, surface: str, level_group: str, best_of: int,
                score: str | None, outcome: str, minutes: float, tkey: str, is_tour_main: bool,
@@ -444,27 +465,16 @@ def run_engine(matches: pd.DataFrame, tour: str, params: EloParams | None = None
                 p1, p2, y = r.loser_id, r.winner_id, 0
                 r1, r2, rp1, rp2, a1, a2 = r.loser_rank, r.winner_rank, r.loser_rank_points, r.winner_rank_points, r.loser_age, r.winner_age
                 mk = 1 - r.winner_close_prob if r.winner_close_prob == r.winner_close_prob else np.nan
-            f1 = eng.player_features(p1, surface, day, tkey)
-            f2 = eng.player_features(p2, surface, day, tkey)
-            pr = eng.pair_features(p1, p2, surface, day)
-            s1, s2 = eng.ps(p1), eng.ps(p2)
-            sp, sp_n = eng.speed_index(tkey)
-            row = {
+            row = eng.match_row(p1, p2, surface=surface, day=day, tkey=tkey, best_of=int(r.best_of),
+                                level_group=r.level_group, round_=r.round, round_order=r.round_order,
+                                indoor=r.indoor)
+            row.update({
                 "match_id": int(r.id), "seq": int(r.seq), "tour": tour, "match_date": r.match_date,
-                "year": r.match_date.year, "surface": surface, "indoor": bool(r.indoor),
-                "level_group": r.level_group, "best_of": int(r.best_of), "round": r.round,
-                "round_order": float(r.round_order), "tourney_name": r.tourney_name,
-                "p1_id": int(p1), "p2_id": int(p2), "y": y,
+                "year": r.match_date.year, "tourney_name": r.tourney_name, "y": y,
                 "p1_rank": r1, "p2_rank": r2, "p1_rank_points": rp1, "p2_rank_points": rp2,
                 "p1_age": a1, "p2_age": a2, "market_p1": mk,
-                "speed_idx": sp, "speed_n": sp_n, "surf_spw": eng.surface_spw(surface, day),
-                "p1_serve_prob": eng.serve_prob(s1, s2, surface, tkey, day),
-                "p2_serve_prob": eng.serve_prob(s2, s1, surface, tkey, day),
                 "outcome_type": r.outcome_type, "score": r.score,
-            }
-            row.update(flatten("p1_", f1))
-            row.update(flatten("p2_", f2))
-            row.update(pr)
+            })
             rows.append(row)
         res = eng.update(
             r.winner_id, r.loser_id, day=day, surface=surface, level_group=r.level_group,
