@@ -95,9 +95,19 @@ def walk_forward_lr(df: pd.DataFrame, feats: list[str], years: list[int], C: flo
         if te.sum() == 0 or tr.sum() < 500:
             continue
         X = df.loc[tr, feats].fillna(0).to_numpy()
+        # drop columns that are (almost) never populated in the training window: a data-coverage
+        # change (e.g. WTA match durations only exist from 2016) would otherwise be extrapolated
+        keep = (X != 0).mean(axis=0) >= 0.05
+        keep[0] = True
+        X = X * keep
+        # scale (no centring: features are antisymmetric differences, so the sign must be preserved)
+        sd = np.sqrt((X ** 2).mean(axis=0))
+        sd[sd == 0] = 1.0
+        X = X / sd
         y = df.loc[tr, "y"].to_numpy()
         lr = LogisticRegression(alpha=1 / C, fit_intercept=False, max_iter=2000).fit(np.vstack([X, -X]), np.concatenate([y, 1 - y]))
-        pred[te.to_numpy()] = lr.predict_proba(df.loc[te, feats].fillna(0).to_numpy())[:, 1]
+        Xt = df.loc[te, feats].fillna(0).to_numpy() * keep
+        pred[te.to_numpy()] = lr.predict_proba(Xt / sd)[:, 1]
     return pred
 
 
@@ -120,6 +130,14 @@ def increment_study(tour: str, base: list[str], extra: list[str], start: int) ->
 
 
 START = {"atp": 2012, "wta": 2014}
+
+
+def _ll_change(res: dict) -> str:
+    """Plain-language log-loss change (res['improvement'] > 0 means the extra features help)."""
+    imp, lo, hi = res["improvement"], res["ci95"][0], res["ci95"][1]
+    verb = "reduces" if imp >= 0 else "increases"
+    return (f"{verb} out-of-sample log loss by {abs(imp):.5f} (95% CI for the reduction {lo:+.5f} to {hi:+.5f}; "
+            f"n={res['n']:,})")
 
 
 def _verdict(res: dict, thresh: float = 0.0005) -> tuple[bool, str]:
@@ -146,8 +164,7 @@ def study_h2h(tour: str) -> Finding:
         "Adding head-to-head features to a surface-blended Elo model improves out-of-sample log loss.",
         "Walk-forward yearly-refit logistic regression; Elo-only vs Elo + H2H (net wins, wins vs rating "
         "expectation, shrunk H2H rate); paired bootstrap of per-match log-loss differences.",
-        res, f"Improvement {res['improvement']:+.5f} log loss (95% CI {res['ci95'][0]:+.5f} to {res['ci95'][1]:+.5f}): "
-             f"{size}. In matches with ≥3 prior meetings, simply backing the H2H leader was right {raw_acc:.1%} of the "
+        res, f"Adding head-to-head {_ll_change(res)}: {size}. In matches with ≥3 prior meetings, simply backing the H2H leader was right {raw_acc:.1%} of the "
              f"time vs {elo_acc:.1%} for the Elo favourite.",
         sig, "Keep H2H as a weak, shrunk feature (already in ML models); do not weight raw H2H records."
         if not sig or size != "material" else "H2H carries independent signal; keep the H2H features in production.",
@@ -162,7 +179,7 @@ def study_form(tour: str) -> Finding:
         "Recent results relative to expectation (90-day and 365-day), last-10 win rate and 90-day Elo change "
         "improve predictions beyond current Elo.",
         "Walk-forward logistic regression, Elo-only vs Elo + form features; paired bootstrap.",
-        res, f"Adding form changes log loss by {res['improvement']:+.5f} (CI {res['ci95'][0]:+.5f} to {res['ci95'][1]:+.5f}): {size}. "
+        res, f"Adding form {_ll_change(res)}: {size}. "
              "Elo already updates on every result, so most 'form' is priced into the rating.",
         sig, "Keep form features; they are included in the ML models." if sig else
         "Form adds nothing measurable beyond Elo; keep only as descriptive context.",
@@ -185,10 +202,12 @@ def study_fatigue(tour: str) -> Finding:
         "Players coming off heavy workloads underperform their rating; long layoffs add uncertainty.",
         "Walk-forward logistic increment test plus a residual test: players whose previous match at the same event "
         "lasted ≥3h vs opponents whose previous match was <2h.",
-        res, f"Fatigue features change log loss by {res['improvement']:+.5f} ({size}). After a ≥3h match, players won "
+        res, f"Adding fatigue/schedule features {_ll_change(res)}: {size}. After a ≥3h match, players won "
              f"{resid:+.1%} vs their Elo expectation (n={len(long_prev)}).",
         sig, "Keep fatigue/schedule features in the ML models." if sig else "Fatigue effects are not detectable in this data; keep as context only.",
-        "Match durations are missing for some events; travel and time zones are not available.", tour, ["fatigue"])
+        "Match durations are missing for some events (WTA durations only from 2016; features that are almost never "
+        "populated in a training window are excluded for that year); travel and time zones are not available.",
+        tour, ["fatigue"])
 
 
 def study_surface_predictors(tour: str) -> Finding:
@@ -232,14 +251,26 @@ def study_limited_data(tour: str) -> Finding:
     lo = d[mn < 40]
     hi = d[mn >= 100]
     e_lo, e_hi = ece(lo["y"].to_numpy(), lo["ensemble"].to_numpy()), ece(hi["y"].to_numpy(), hi["ensemble"].to_numpy())
+    rng = np.random.default_rng(2)
+    ylo, plo, yhi, phi = lo["y"].to_numpy(), lo["ensemble"].to_numpy(), hi["y"].to_numpy(), hi["ensemble"].to_numpy()
+    diffs = []
+    for _ in range(300):
+        a = rng.integers(0, len(ylo), len(ylo))
+        b = rng.integers(0, len(yhi), len(yhi))
+        diffs.append(ece(ylo[a], plo[a]) - ece(yhi[b], phi[b]))
+    ci = [float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))]
+    sig = ci[0] > 0
     return Finding(
         "limited_data", "Are predictions less reliable when a player has limited match history?",
         "Calibration error and log loss are worse when either player has few rated matches.",
-        "Walk-forward ensemble predictions bucketed by the smaller of the two players' rated-match counts.",
-        {"buckets": rows, "ece_low_data": e_lo, "ece_high_data": e_hi},
-        f"Calibration error is {e_lo:.3f} with <40 matches vs {e_hi:.3f} with ≥100. " +
-        ("Low-data predictions are less calibrated." if e_lo > e_hi else "No calibration penalty detected."),
-        e_lo > e_hi, "Confidence labels already downgrade low-data matches; the ensemble has a low-data context weight.",
+        "Walk-forward ensemble predictions bucketed by the smaller of the two players' rated-match counts; bootstrap CI "
+        "for the difference in expected calibration error.",
+        {"buckets": rows, "ece_low_data": e_lo, "ece_high_data": e_hi, "ece_difference_ci95": ci,
+         "n_low_data": int(len(lo)), "n_high_data": int(len(hi))},
+        f"Calibration error is {e_lo:.3f} when either player has <40 rated matches (n={len(lo):,}) vs {e_hi:.3f} when "
+        f"both have ≥100 (n={len(hi):,}); difference CI {ci[0]:+.3f} to {ci[1]:+.3f}. " +
+        ("Low-data predictions are measurably less calibrated." if sig else "No calibration penalty is distinguishable."),
+        sig, "Confidence labels already downgrade low-data matches; the ensemble has a low-data context weight.",
         "Players with few matches are mostly qualifiers/young players — population differs, not just sample size.",
         tour, ["calibration", "data"])
 
@@ -323,13 +354,18 @@ def study_uncertain_matchups(tour: str) -> Finding:
         mm["pairing"] = k
         rows.append(mm)
     rows.sort(key=lambda r: -r["log_loss"])
+    big = [r for r in rows if r["n"] >= 100]
+    if not big:
+        big = rows
     return Finding(
         "uncertain_matchups", "Which player-style matchups produce the greatest prediction uncertainty?",
         "Matchups between big servers produce the least predictable outcomes (tiebreak-heavy).",
         "Players classified from opponent-adjusted serve/return ratings (thresholds on points above expectation); "
         "walk-forward ensemble log loss and mean predictive entropy by style pairing.",
-        {"pairings": rows}, f"Least predictable pairing: {rows[0]['pairing']} (log loss {rows[0]['log_loss']:.3f}, n={rows[0]['n']}); "
-                            f"most predictable: {rows[-1]['pairing']} (log loss {rows[-1]['log_loss']:.3f}).",
+        {"pairings": rows}, f"Among pairings with ≥100 matches, least predictable: {big[0]['pairing']} (log loss "
+                            f"{big[0]['log_loss']:.3f}, accuracy {big[0]['accuracy']:.1%}, n={big[0]['n']:,}); most predictable: "
+                            f"{big[-1]['pairing']} (log loss {big[-1]['log_loss']:.3f}, accuracy {big[-1]['accuracy']:.1%}, "
+                            f"n={big[-1]['n']:,}).",
         None, "Use pairing-level uncertainty when communicating confidence.",
         "Style labels are coarse (serve/return points only — no shot-level charting data).", tour, ["matchup"])
 
