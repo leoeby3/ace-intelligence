@@ -129,7 +129,8 @@ def analyse(i: int, scored: dict, names: tuple[str, str], fx: dict | None = None
     spread = float(np.std([logit(P[m]) for m in base]))
     min_n = int(min(r["p1_elo_n"], r["p2_elo_n"]))
     label, reasons, unc = confidence(p, agreement, min_n, float(scored["bayes_sd"][i]),
-                                     bool((fx or {}).get("inferred", False)), spread)
+                                     bool((fx or {}).get("inferred", False)), spread,
+                                     off_tour=r["level_group"] not in ("slam", "masters", "tour", "finals"))
     ms = match_summary(r["p1_serve_prob"], r["p2_serve_prob"], int(r["best_of"]))
     contrib = scored["contrib"].iloc[i]
     groups = group_contributions(contrib)

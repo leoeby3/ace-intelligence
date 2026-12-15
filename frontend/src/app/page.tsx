@@ -59,8 +59,8 @@ export default function CommandCenter() {
           }
         >
           {data.today.length === 0 ? (
-            <Empty title="No scheduled singles matches in the next 30 hours">
-              The discovery job polls ESPN&apos;s scoreboard for the next 10 days. In the off-season (late November – late December) there are no tour matches; forecasts appear automatically when draws are published.
+            <Empty title="No forecasts for the next 30 hours">
+              The discovery job polls ESPN&apos;s scoreboard for the next 10 days and forecasts every scheduled singles match whose players are in the database. Forecasts appear here as order-of-play is published.
               You can still run any head-to-head in the <Link className="text-ball underline" href="/matches?tab=simulator">matchup simulator</Link>.
             </Empty>
           ) : (
