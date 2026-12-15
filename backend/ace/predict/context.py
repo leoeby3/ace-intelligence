@@ -75,7 +75,9 @@ def resolve_tournament(name: str | None, venue: str | None, tour: str, d: date |
     for slam, (surf, indoor) in SLAMS.items():
         if slam in n:
             return {"surface": surf, "indoor": indoor, "level_group": "slam",
-                    "best_of": 5 if tour == "atp" else 3, "matched": slam, "method": "slam", "inferred": False}
+                    "best_of": 5 if tour == "atp" else 3,
+                    "matched": "roland garros" if slam == "french open" else slam,  # history key
+                    "method": "slam", "inferred": False}
     cat = catalogue()
     c = cat[cat["tour"] == tour]
     keys = []

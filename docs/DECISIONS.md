@@ -60,3 +60,15 @@ Newest decisions are appended at the bottom of each section.
 | D11 | **Qualifying rounds are `Q1`–`Q4` only.** | A bug classified every quarter-final (`QF`) as qualifying, removing ~15,000 QFs from tour-level training and evaluation. It was found by visual review of a player profile, fixed before the final backtest, and covered by a regression test. |
 | D12 | ATP Grand Slam main-draw matches are forced to best-of-5 (6 retirement/walkover rows were recorded as best-of-3); dates within an event are made non-decreasing in round order (88 rows where exact dates from the odds source put a later round first). | Both found by an invariant audit (Slam formats; no player may play a later round before an earlier one). Counts are in the stored data-quality report. |
 | P9 | Fixtures below tour level (e.g. WTA 125, Challengers) **are** forecast, since ratings include those levels. But they carry an explicit "lower-tier event" reason and a lower confidence label, because the models are trained and validated only on tour-level matches. | Forecast every discovered match, while being honest that these are out of the validated domain. |
+
+## Independent review (second model) — outcome
+
+A separate reviewer audited the feature engine, design matrix, models, walk-forward, registry and serving path for leakage and symmetry errors. It found **no look-ahead leakage** (snapshots precede updates; training uses only earlier seasons; scalers/imputers are fitted inside each fold; market odds are never inputs).
+
+| Finding | Action |
+|---------|--------|
+| `swap()` did not flip `markov_p1`, so every symmetrised ML model saw the Markov input as direction-free and effectively discarded it. | **Fixed** before the final backtest; `tests/test_symmetry.py` now checks that every design-matrix column is exactly symmetric or antisymmetric on real data. |
+| Bayesian logistic prediction was not explicitly symmetrised. | **Fixed** (same averaging as the other ML models); covered by a test. |
+| "French Open" naming would not map to the historical "Roland Garros" key (no venue history for live rows). | **Fixed.** |
+| Live rows use each player's last *recorded* ranking, while training rows use the ranking printed on the match record. | Accepted, documented: a live forecast can only know the latest available ranking. Ranking is a weak feature (see importances). |
+| The production stacker is fitted on walk-forward out-of-fold predictions but applied to base models refitted on all seasons (usually slightly sharper). | Accepted, standard stacking practice; walk-forward ensemble metrics describe the *method*, and the promotion gate re-checks each deployed bundle on matches it never saw. |

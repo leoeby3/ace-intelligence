@@ -213,9 +213,13 @@ class BayesianLogisticModel(MLModel):
         s2 = np.einsum("ij,jk,ik->i", Z, self.cov, Z)
         return mu, np.sqrt(s2)
 
-    def predict(self, df):
+    def _predictive(self, df):
         mu, s = self._mu_s(df)
         return expit(mu / np.sqrt(1 + math.pi * s * s / 8))
+
+    def predict(self, df):
+        # symmetrised like every other ML model: P(A beats B) = 1 - P(B beats A) exactly
+        return (self._predictive(df) + 1 - self._predictive(swap(df))) / 2
 
     def uncertainty(self, df):
         return self._mu_s(df)[1]

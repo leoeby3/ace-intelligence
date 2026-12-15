@@ -35,6 +35,8 @@ def swap(df: pd.DataFrame) -> pd.DataFrame:
         s["y"] = 1 - s["y"]
     if "market_p1" in s:
         s["market_p1"] = 1 - s["market_p1"]
+    if "markov_p1" in s:  # exact model: P(B beats A) = 1 - P(A beats B)
+        s["markov_p1"] = 1 - s["markov_p1"]
     if "h2h_n" in s:
         s["h2h_a_wins"] = s["h2h_n"] - s["h2h_a_wins"]
         s["h2h_resid"] = -s["h2h_resid"]
