@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-15 20:51 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-15 21:48 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -14,11 +14,16 @@ _Updated automatically 2026-12-15 20:51 UTC. Research and forecasting only — n
 | ATP | v1 | 2026-12-15 | ensemble | 67.8% | 0.5885 |
 | WTA | v2 | 2026-12-15 | ensemble | 67.2% | 0.5995 |
 
-## Live track record
-_No graded live forecasts yet._
+## Live track record (forecasts frozen before the match)
+|  | Graded | Accuracy | Log loss |
+|---|---|---|---|
+| All | 1 | 100.0% | 0.1947 |
+| WTA | 1 | 100.0% | 0.1947 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 _none yet_
+
+**Drift check WTA:** INSUFFICIENT DATA — n=1
 
 ## Recent model changes
 - 2026-12-15 19:08: v2 wta: promoted — no champion
@@ -27,17 +32,19 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2026-12-15 20:15 | WTA | Open BLS de Limoges | **Greet Minnen** vs Gina Feistel | 82.3% | medium |
 | 2026-12-16 09:00 | WTA | Open BLS de Limoges | **Vendula Valdmannova** vs Tina Nadine Smith | 80.8% | medium |
 | 2026-12-16 10:30 | WTA | Open BLS de Limoges | **Zhang Shuai** vs Julia Avdeeva | 76.5% | medium |
 | 2026-12-16 12:00 | WTA | Open BLS de Limoges | **Sara Sorribes Tormo** vs Elsa Jacquemot | 51.1% | low |
 | 2026-12-16 13:30 | WTA | Open BLS de Limoges | **Jessika Ponchet** vs Amandine Monnot | 59.9% | medium |
 | 2026-12-16 16:30 | WTA | Open BLS de Limoges | **Lisa Pigato** vs Liv Boulard | 94.7% | low |
+| 2026-12-16 18:00 | WTA | Open BLS de Limoges | **Maria Timofeeva** vs Greet Minnen | 58.9% | medium |
 | 2026-12-17 05:00 | WTA | Open BLS de Limoges | **Joanna Garland** vs Ekaterine Gorgodze | 80.7% | medium |
 | 2026-12-17 05:00 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Mia Ristic | 92.9% | low |
 
 ## Recently graded
-_none yet_
+| Graded | Match | Pick | Prob. | Result |
+|---|---|---|---|---|
+| 2026-12-15 | Greet Minnen vs Gina Feistel | Greet Minnen | 82.3% | ✅ |
 
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
@@ -73,7 +80,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-15 18:13 |
-| fixtures | done | 2026-12-15 19:13 |
-| news | done | 2026-12-15 20:22 |
+| fixtures | done | 2026-12-15 21:48 |
+| news | done | 2026-12-15 21:47 |
 | venues | done | 2026-12-15 18:13 |
 | weather | done | 2026-12-15 20:49 |
