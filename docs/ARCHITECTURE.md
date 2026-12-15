@@ -58,6 +58,12 @@
 | `predict/explain.py` | SHAP grouping, style profile, confidence label and reasons |
 | `predict/service.py` | Forecast upcoming matches (frozen, idempotent), full match analysis, arbitrary matchup simulation |
 | `research/studies.py`, `research/agent.py` | Registered studies; question routing |
+| `external/http.py` | `PoliteFetcher`: robots.txt, per-host intervals, 429 back-off, every request logged to `crawl_log` |
+| `external/venues.py`, `external/conditions.py` | Tournament → city geocoding (GeoNames + override table); weather-station assignment, Meteostat download, per-match conditions |
+| `external/features.py` | Availability (retirements, walkovers, layoffs, injury returns) and travel/jet-lag features; one `derive()` for training and serving |
+| `external/news.py`, `external/live.py` | News collection and injury/withdrawal tagging; live context (forecast/climatology, reports, travel) for a fixture |
+| `external/crawler.py` | Job scheduler behind `ace crawl` |
+| `research/external_studies.py` | Availability, travel, conditions and news studies |
 | `api/app.py` | REST API consumed by the dashboard |
 | `cli.py` | `ace` command |
 
@@ -68,7 +74,10 @@ confidence) · `matches` (canonical results + statistics + odds + quality flags)
 `player_state` (ratings over time, current state) · `upcoming_matches` (fixtures, raw feed JSON kept) ·
 `predictions` (probability, confidence, uncertainty, model components, analysis, exact feature
 inputs, `data_as_of`, model version, timestamp, outcome, graded_at) · `model_versions` (registry) ·
-`backtest_runs`, `backtest_predictions` · `research_findings` · `data_quality_reports` · `update_log`.
+`backtest_runs`, `backtest_predictions` · `research_findings` · `data_quality_reports` · `update_log` ·
+external data: `venues`, `tourney_venues`, `weather_stations`, `venue_stations`, `weather_daily`,
+`match_conditions`, `player_events` (retirements, walkovers, layoff returns, news reports; source and
+confidence per row), `news_articles` (headline/summary/link only), `crawl_log` (every external request).
 
 ## Guarantees and how they are enforced
 

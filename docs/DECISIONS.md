@@ -63,6 +63,17 @@ Newest decisions are appended at the bottom of each section.
 
 | M10 | **Training-coverage guard.** In the ML and Bayesian models, any design-matrix column that is non-zero in under 1% of training rows is set to zero at fit and predict time. | F9 was not enough: in WTA 2011–15 training the minutes features are present in only 0.1% of rows, then in 65–76% of 2016 rows, with 12–16× the spread. Linear and neural models fitted coefficients on a handful of rows and extrapolated. On WTA 2016, logistic regression went from 0.6405 to 0.6019 log loss and the neural net from 0.6885 to 0.6052 with the guard. The guard never triggers on ATP windows, so ATP results are unchanged; WTA was re-run inside the same backtest run (`run(update_run_id=…)`). |
 
+## External factors (added 2026-12-15)
+
+| # | Decision | Why |
+|---|----------|-----|
+| E1 | **A polite, persistent collector instead of a "swarm".** `ace crawl` runs scheduled jobs (news 30 min, fixtures 2 h, weather 1 h, venues/availability daily). Every host gets robots.txt checks, a minimum interval (1.5–5 s), a 15-minute back-off after a 429, a generic user agent, and a `crawl_log` row per request. | Aggressive scraping would break site terms and CLAUDE.md, and get the shared IP blocked. Sources that block automated access (ATP site, SofaScore, Tennis Abstract) are not circumvented. |
+| E2 | **Injury/availability history is reconstructed from results**: retirements, walkovers, layoffs (off-season discounted by 45 days), returns after a retirement, and matches played since a return, all computed strictly before the match date. | No public historical injury database exists. These events are exact, cover 1968+, and the same code computes them for training and for live forecasts (test `test_serving_matches_training`). |
+| E3 | **News-based injury reports lower confidence, not the probability**, until enough graded matches exist to validate them. Each report adds a named reason and +0.2 uncertainty. | Text extraction is noisy (confidence 0.6) and there is no history to back-test it on; changing probabilities on unvalidated signals would be guessing. |
+| E4 | **Availability and travel features enter the models** (`ext_*` columns, antisymmetric) only after a walk-forward comparison with the previous version on identical matches. | The production ensemble's residuals showed it overrated players returning from injury (ATP −14.7 pp, n=264, p=2e-7) and after 4+ month layoffs (−5.7 pp). |
+| E5 | **Weather from Meteostat stations, not Open-Meteo**: nearest of up to 3 stations within 60 km that has data on the day. Condition features (heat/wind/altitude skill) are only added to models if the study shows a material gain. | Open-Meteo returns 429 from this IP; Meteostat bulk files are allowed and cover all tour venues. |
+| E6 | **Venue geocoding: official GeoNames names first, then alternates, with a hand-checked override table** for Slams, moved or sponsor-named events and year-dependent hosts (Canada, Finals, Olympics). | Plain alternate-name matching placed Indian Wells in Indio and the US Open in Michigan. |
+
 ## Independent review (second model) — outcome
 
 A separate reviewer audited the feature engine, design matrix, models, walk-forward, registry and serving path for leakage and symmetry errors. It found **no look-ahead leakage** (snapshots precede updates; training uses only earlier seasons; scalers/imputers are fitted inside each fold; market odds are never inputs).

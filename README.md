@@ -41,6 +41,7 @@ ace backtest          # walk-forward backtest of every model + ensemble         
 ace train             # fit production bundles, register champions
 ace research          # run the research programme
 ace daily             # discover fixtures (ESPN), grade, forecast
+ace crawl             # persistent external-data collector (news, weather, venues, injury history); --once / --job news
 ace serve             # API on :8000
 
 # 3. dashboard (new terminal)
@@ -58,6 +59,7 @@ Database-backed tests skip themselves if Postgres is not loaded.
 | Command | When | What it does |
 |---------|------|--------------|
 | `ace daily` | every ~3 hours | fetch fixtures/results → grade finished forecasts → forecast new matches (idempotent; forecasts are frozen once made) |
+| `ace crawl` | continuously (or `--once` from cron every 10 min) | polite collectors: injury/withdrawal news every 30 min, weather stations hourly, venues and availability history daily; every request logged in `crawl_log`. Needs a machine that stays on: this build container is reclaimed when idle. |
 | `ace retrain` | weekly | re-download archives if changed → rebuild canonical data → recompute ratings/features → walk-forward backtest → train → promote only if the new model is no worse on matches the champion never saw → research programme → daily |
 | `ace rollback --tour atp` | if needed | retire the current champion and restore its predecessor |
 

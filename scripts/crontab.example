@@ -5,3 +5,5 @@ ACE_HOME=/opt/ace-intelligence
 7 */3 * * *  cd $ACE_HOME/backend && mkdir -p ../artifacts/logs && ace daily   >> ../artifacts/logs/daily.log 2>&1
 # Mondays 04:23: refresh archives, recompute ratings, backtest, retrain, research (~1h)
 23 4 * * 1   cd $ACE_HOME/backend && mkdir -p ../artifacts/logs && ace retrain >> ../artifacts/logs/retrain.log 2>&1
+# every 10 minutes: run any due external-data collector job (news, weather, venues, availability); polite, idempotent
+*/10 * * * * cd $ACE_HOME/backend && mkdir -p ../artifacts/logs && ace crawl --once >> ../artifacts/logs/crawl.log 2>&1
