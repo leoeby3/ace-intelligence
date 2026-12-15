@@ -460,11 +460,11 @@ def run_engine(matches: pd.DataFrame, tour: str, params: EloParams | None = None
             if int(r.id) % 2 == 0:
                 p1, p2, y = r.winner_id, r.loser_id, 1
                 r1, r2, rp1, rp2, a1, a2 = r.winner_rank, r.loser_rank, r.winner_rank_points, r.loser_rank_points, r.winner_age, r.loser_age
-                mk = r.winner_close_prob
+                mk = r.winner_close_prob if pd.notna(r.winner_close_prob) else np.nan
             else:
                 p1, p2, y = r.loser_id, r.winner_id, 0
                 r1, r2, rp1, rp2, a1, a2 = r.loser_rank, r.winner_rank, r.loser_rank_points, r.winner_rank_points, r.loser_age, r.winner_age
-                mk = 1 - r.winner_close_prob if r.winner_close_prob == r.winner_close_prob else np.nan
+                mk = 1 - r.winner_close_prob if pd.notna(r.winner_close_prob) else np.nan
             row = eng.match_row(p1, p2, surface=surface, day=day, tkey=tkey, best_of=int(r.best_of),
                                 level_group=r.level_group, round_=r.round, round_order=r.round_order,
                                 indoor=r.indoor)

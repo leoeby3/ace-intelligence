@@ -241,17 +241,17 @@ def player(pid: int):
     yearly = read_sql("""
         SELECT extract(year FROM match_date)::int AS year,
                sum(CASE WHEN winner_id = :i THEN 1 ELSE 0 END) AS wins, count(*) AS matches,
-               sum(CASE WHEN winner_id = :i THEN w_1stWon + w_2ndWon ELSE l_1stWon + l_2ndWon END) AS sv_won,
+               sum(CASE WHEN winner_id = :i THEN "w_1stWon" + "w_2ndWon" ELSE "l_1stWon" + "l_2ndWon" END) AS sv_won,
                sum(CASE WHEN winner_id = :i THEN w_svpt ELSE l_svpt END) AS sv_pts,
-               sum(CASE WHEN winner_id = :i THEN l_svpt - l_1stWon - l_2ndWon ELSE w_svpt - w_1stWon - w_2ndWon END) AS rt_won,
+               sum(CASE WHEN winner_id = :i THEN l_svpt - "l_1stWon" - "l_2ndWon" ELSE w_svpt - "w_1stWon" - "w_2ndWon" END) AS rt_won,
                sum(CASE WHEN winner_id = :i THEN l_svpt ELSE w_svpt END) AS rt_pts,
                sum(CASE WHEN winner_id = :i THEN w_ace ELSE l_ace END) AS aces,
                sum(CASE WHEN winner_id = :i THEN w_df ELSE l_df END) AS dfs,
-               sum(CASE WHEN winner_id = :i THEN w_1stIn ELSE l_1stIn END) AS first_in,
-               sum(CASE WHEN winner_id = :i THEN w_bpSaved ELSE l_bpSaved END) AS bp_saved,
-               sum(CASE WHEN winner_id = :i THEN w_bpFaced ELSE l_bpFaced END) AS bp_faced,
-               sum(CASE WHEN winner_id = :i THEN l_bpFaced - l_bpSaved ELSE w_bpFaced - w_bpSaved END) AS bp_won,
-               sum(CASE WHEN winner_id = :i THEN l_bpFaced ELSE w_bpFaced END) AS bp_chances
+               sum(CASE WHEN winner_id = :i THEN "w_1stIn" ELSE "l_1stIn" END) AS first_in,
+               sum(CASE WHEN winner_id = :i THEN "w_bpSaved" ELSE "l_bpSaved" END) AS bp_saved,
+               sum(CASE WHEN winner_id = :i THEN "w_bpFaced" ELSE "l_bpFaced" END) AS bp_faced,
+               sum(CASE WHEN winner_id = :i THEN "l_bpFaced" - "l_bpSaved" ELSE "w_bpFaced" - "w_bpSaved" END) AS bp_won,
+               sum(CASE WHEN winner_id = :i THEN "l_bpFaced" ELSE "w_bpFaced" END) AS bp_chances
         FROM matches WHERE (winner_id = :i OR loser_id = :i) AND outcome_type <> 'wo'
           AND w_svpt IS NOT NULL AND l_svpt IS NOT NULL
         GROUP BY 1 ORDER BY 1""", {"i": pid})
