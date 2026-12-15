@@ -496,6 +496,43 @@ def study_weakness_scan(tour: str) -> Finding:
         tour, ["weakness", "calibration"])
 
 
+def study_ensemble(tour: str) -> Finding:
+    """Is the stacking ensemble justified over its best single component and a simple average?"""
+    d = data(tour).dropna(subset=["ensemble"])
+    y = d["y"].to_numpy()
+    singles = [c for c in ("logreg", "bayes_lr", "lightgbm", "xgboost", "catboost", "random_forest",
+                           "neural_net", "elo_blend", "glicko", "markov") if c in d]
+    lls = {c: float(ll_vec(y, d[c]).mean()) for c in singles + ["ensemble", "simple_average"]}
+    best = min(singles, key=lambda c: lls[c])
+    vs_best = paired_bootstrap(y, d[best].to_numpy(), d["ensemble"].to_numpy())
+    vs_avg = paired_bootstrap(y, d["simple_average"].to_numpy(), d["ensemble"].to_numpy())
+    years = sorted(d["year"].unique())
+    wins = sum(1 for yr in years
+               if ll_vec(y[d["year"] == yr], d.loc[d["year"] == yr, "ensemble"]).mean()
+               <= ll_vec(y[d["year"] == yr], d.loc[d["year"] == yr, best]).mean())
+
+    def verdict(r):
+        if r["ci95"][0] > 0:
+            return "ensemble better"
+        if r["ci95"][1] < 0:
+            return "ensemble worse"
+        return "not distinguishable"
+    return Finding(
+        "ensemble_justification", "Is the stacking ensemble justified over the best single model?",
+        "The context-aware stacking ensemble has lower out-of-sample log loss than its best single component "
+        "and than an unweighted average.",
+        "Walk-forward out-of-sample predictions on the ensemble's evaluation seasons; paired bootstrap of per-match "
+        "log-loss differences (positive = ensemble better).",
+        {"log_loss": lls, "best_single": best, "vs_best_single": vs_best, "vs_simple_average": vs_avg,
+         "seasons_ensemble_at_least_as_good": int(wins), "seasons": int(len(years))},
+        f"Ensemble {lls['ensemble']:.4f} vs best single model ({best}) {lls[best]:.4f}: {verdict(vs_best)} "
+        f"(CI {vs_best['ci95'][0]:+.4f} to {vs_best['ci95'][1]:+.4f}); vs simple average {lls['simple_average']:.4f}: "
+        f"{verdict(vs_avg)}. Ensemble at least as good as {best} in {wins}/{len(years)} seasons.",
+        vs_best["ci95"][0] > 0,
+        "Keep the ensemble while it is not worse than the best single model; revisit if it is measurably worse.",
+        "The best single model is chosen after the fact on the same data, which favours it.", tour, ["ensemble"])
+
+
 STUDIES = {
     "h2h_value": (study_h2h, ["head-to-head", "h2h", "head to head", "meetings"]),
     "form_value": (study_form, ["form", "momentum", "recent"]),
@@ -508,5 +545,6 @@ STUDIES = {
     "uncertain_matchups": (study_uncertain_matchups, ["uncertain", "matchup", "style", "unpredictable"]),
     "improvers_90d": (study_improvers, ["improv", "declin", "90 days", "rising"]),
     "market_benchmark": (study_market, ["market", "odds", "bookmaker"]),
+    "ensemble_justification": (study_ensemble, ["ensemble", "stacking", "justif", "best model", "single model"]),
     "weakness_scan": (study_weakness_scan, ["weak", "underestimat", "overestimat", "bias", "systematic"]),
 }
