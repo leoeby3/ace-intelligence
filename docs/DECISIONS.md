@@ -1,0 +1,56 @@
+# Decision log
+
+Decisions made autonomously during the build, with the reasoning, so they can be revisited.
+Newest decisions are appended at the bottom of each section.
+
+## Data
+
+| # | Decision | Why |
+|---|----------|-----|
+| D1 | **Historical results come from a Hugging Face mirror of Jeff Sackmann's `tennis_atp` / `tennis_wta` repositories** (`Aneeshers/tennis-sackmann-archive`). | GitHub (raw, codeload, API, jsDelivr) was unreachable from the build environment, and adding the upstream repos to the session was refused. The mirror reproduces the upstream CSV layout (same columns and ids). Coverage as loaded: ATP tour level from 1985 (match statistics from 1991) plus challengers/qualifying from 2000; WTA tour level from 2010 plus ITF/qualifying from 2005 (the mirror does not carry older WTA files). Licence is inherited: **CC BY-NC-SA 4.0 — non-commercial use only**. The mirror URL is a single setting (`ACE_SACKMANN_MIRROR`) so the upstream can be swapped back in. |
+| D2 | **Continuation data (2025–present) and bookmaker odds come from `minmaxxxer/atp-wta-matches-with-odds`** (CC BY 4.0, weekly updates). | The Sackmann archive stops in June 2026; this dataset continues tour-level results to mid-December 2026 with opening/closing odds from several bookmakers, which gives the market benchmark. tennis-data.co.uk, Tennis Abstract, ATP/WTA sites and SofaScore all returned 403 to automated requests and were not scraped. |
+| D3 | **Overlap handling:** continuation rows within ±14 days of a Sackmann match with the same players/round are *merged* (odds and exact start time copied, Sackmann stays authoritative); rows after Sackmann's last date − 3 days are *appended*. | Avoids double counting while using the most detailed source for each match. 7,939 rows merged, 2,749 appended; 782 unmatched rows in the overlap are mostly Davis Cup / BJK Cup ties, which Sackmann records differently. They are left out rather than risk duplicates. |
+| D4 | **Entity resolution for the continuation source** runs in three stages: (1) *score co-occurrence votes*: the same match (date window, score, opponent) observed in both sources; (2) normalised surname + first initial + country + age consistency; (3) otherwise create a new player (id ≥ 5,000,000). | The continuation source abbreviates names ("Auger-Aliassime F.") and uses its own ids. Co-occurrence is near-certain evidence; name matching is only used when it is unambiguous. Result: 595 / 525 / 196. Every alias stores its method and confidence (visible under Research → Data quality). |
+| D5 | **Internal player ids:** ATP = Sackmann id, WTA = Sackmann id + 1,000,000. | Sackmann's ATP and WTA id spaces overlap. |
+| D6 | **Match dates are estimated** from tournament start date + round offset where no exact date exists (exact UTC start times are used from 2025 when the odds source has them). | Sackmann only records the tournament start date; ordering matches correctly *within* a tournament matters for point-in-time features (a player's R16 must precede their QF). Sorting key: (date, tournament date, tournament, round order, match number). |
+| D7 | **Surfaces:** Carpet is mapped to Hard; indoor is inferred from a curated list of indoor events. | Carpet disappeared in 2009 and is too rare to rate separately. Sackmann has no indoor flag, so a name list is used (in `processing/canonical.py`); it is imperfect and flagged as a limitation. |
+| D8 | **Validation:** self-matches dropped, impossible stats (e.g. 1st-serve points won > 1st serves in) nulled rather than the match dropped, exact duplicates removed, unparsed scores flagged. | Keeps results (which drive ratings) even when the stat line is corrupt. Full counts in the stored data-quality report. |
+| D9 | **ESPN's public scoreboard JSON** is used for fixtures and live results (`site.api.espn.com/.../tennis/{atp,wta}/scoreboard`). Raw responses are cached on disk, requests are rate limited (≥ 1 s apart) with an identifying user agent. | It is the only reachable, unauthenticated fixtures feed. It has no surface field, so surface/level come from the tournament catalogue (D10). |
+| D10 | **Upcoming tournament context** (surface, level, best-of) is resolved by matching the ESPN event name / venue city against the last four years of the match database. Grand Slams are hard-coded. Unmatched events fall back to a calendar-month heuristic and are **flagged `context_inferred`** in the forecast. | Surface is the single most important context variable and the fixture feed lacks it. |
+
+## Features & ratings
+
+| # | Decision | Why |
+|---|----------|-----|
+| F1 | **One point-in-time engine** (`features/engine.py`) generates features for history *and* live forecasts (`match_row`). It snapshots state *before* applying each result. | Training and serving features are produced by the same code, so training/serving skew is impossible by construction. A test (`tests/test_no_leakage.py`) verifies on real data that a match's features are unchanged when later matches are removed or its own score/statistics are blanked. |
+| F2 | **Elo K-factor** K = 250 / (n + 5)^0.4 (FiveThirtyEight-style); retirements count with K × 0.5; Slams × 1.1; walkovers are ignored. | Standard, well-tested choice for tennis. Retirements carry information but less than a completed match. |
+| F3 | **Surface Elo + blended Elo** (overall/surface blend), **WElo** (updates scaled by game share), **Glicko-1** with rating-deviation inflation over inactivity. | Each captures a different aspect; the ensemble decides how to weigh them. |
+| F4 | **Serve/return strength:** opponent-adjusted points-won-on-serve/return relative to expectation, exponentially time-decayed (1-year half-life) and shrunk hierarchically toward the tour mean by sample size. | Raw serve percentages are confounded by opposition and surface. |
+| F5 | **Tournament speed index:** venue-specific serve-points-won relative to the surface mean (3-year half-life). | Captures court/ball conditions beyond the surface label. |
+| F6 | **H2H** is used only in shrunk and residual forms (H2H result minus rating expectation). | Raw H2H mostly duplicates rating information. The research study `h2h_value` tests whether it adds anything. |
+| F7 | Rows used for modelling: **tour-level main-draw matches** (Grand Slams, Masters / WTA 1000, 500/250, Finals, Olympics), excluding walkovers. Ratings are updated from *all* levels including challengers, ITF and qualifying. | Forecasts are wanted for tour-level matches; lower levels supply rating information for players who come up through them. |
+| F8 | **Side randomisation:** in training rows p1 is the winner when the match id is even. | Deterministic and balanced (≈ 50% y = 1), so no model can learn "p1 wins". |
+
+## Models & evaluation
+
+| # | Decision | Why |
+|---|----------|-----|
+| M1 | **Walk-forward, yearly expanding window.** ATP trains from 1995 and tests 2012–2026; WTA trains from 2011 and tests 2014–2026: WTA tour-level data in the mirror starts in 2010, so 2010 is used only to warm up ratings. | No random splits: every forecast is made with models that saw only earlier seasons. |
+| M2 | **All ML models are symmetrised:** trained on both orientations of every match; prediction = (f(x) + 1 − f(swap x)) / 2. | Guarantees P(A beats B) + P(B beats A) = 1 exactly, and doubles effective training data. |
+| M3 | **Exact hierarchical Markov model** (point → game → tiebreak → set → match), vectorised in numpy and validated against Monte Carlo simulation (test). | Gives set/score distributions and a structurally different opinion for the ensemble. |
+| M4 | **Bayesian logistic regression** with Laplace posterior + MacKay probit predictive; its posterior predictive SD feeds the forecast uncertainty. | Provides honest per-match uncertainty, not just a point probability. |
+| M5 | **Stacking ensemble:** L2 logistic meta-model on base-model logits with context interactions (clay, grass, best-of-5, low data, Slam/Masters), no intercept, trained on base models' out-of-sample predictions from *prior seasons only*. A simple logit average is reported alongside as the "is stacking justified?" check. | The ensemble's own weights are fitted walk-forward, so the ensemble's reported performance is out-of-sample too. That is why ensemble metrics start from the third test season. |
+| M6 | **The betting market is a benchmark only.** Closing odds are de-vigged (normalised) and compared on the subset of matches that have them; they are **never** a model input. | The brief asks to beat/compare with the market, not to copy it. No betting execution exists anywhere in the system. |
+| M7 | **Promotion rule:** a newly trained bundle replaces the champion only if, on the matches played after the champion's training cut-off, its walk-forward log loss is not worse by more than 0.001. Every version is kept; `ace rollback --tour X` restores the previous champion. | Like-for-like comparison on matches the champion never saw; avoids comparing metrics over different windows. |
+| M8 | `random`, `rank` and `simple_average` are excluded from the stacking ensemble. | Baselines are there to be beaten, not blended. |
+
+## Product
+
+| # | Decision | Why |
+|---|----------|-----|
+| P1 | Forecasts are **frozen per (match, model version, data cut-off)**. Re-running `predict` does not overwrite an existing forecast; a new row is written only when the model or data changes. The ledger grades the **latest forecast made before the scheduled start**. | An honest track record: no forecast can be revised after the fact. |
+| P2 | **Confidence labels** (high / medium / low) are derived from data sufficiency, model agreement, Bayesian uncertainty and whether context was inferred. The reasons are shown with each label. | A probability alone hides how much evidence it rests on. |
+| P3 | Explanations use **LightGBM SHAP contributions** grouped into readable factors (rating gap, surface, serve vs return, form, fatigue, H2H …). They explain the gradient-boosting component, which is labelled as such. | SHAP is exact for trees; the ensemble itself is a linear blend of logits whose weights are shown separately. |
+| P4 | The dashboard is a client-rendered Next.js app over the FastAPI backend (`/api/*` is proxied). There is **no demo data**: every view renders only what is in the database, with explicit empty states. | The brief forbids placeholder charts and fake data. |
+| P5 | The research agent answers questions only by **routing to registered, reproducible studies** and re-running them. Unmatched questions get an explicit "not covered" answer, not generated prose. | Prevents fabricated findings. Studies that scan many slices apply Benjamini–Hochberg FDR control. |
+| P6 | Between weekly retrains, `ace daily` discovers fixtures, grades results and forecasts with the current champion and rating state. Ratings are re-computed from the full history at each retrain (`ace retrain`), not incrementally from the fixture feed. | Keeps one authoritative source of results (the curated archives) for ratings. The fixture feed is used only for scheduling and grading. Effect: in the days between a result and the next retrain, ratings do not yet reflect it. Documented as a limitation. |

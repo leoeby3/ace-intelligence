@@ -96,7 +96,7 @@ def walk_forward_lr(df: pd.DataFrame, feats: list[str], years: list[int], C: flo
             continue
         X = df.loc[tr, feats].fillna(0).to_numpy()
         y = df.loc[tr, "y"].to_numpy()
-        lr = LogisticRegression(C=C, fit_intercept=False, max_iter=2000).fit(np.vstack([X, -X]), np.concatenate([y, 1 - y]))
+        lr = LogisticRegression(alpha=1 / C, fit_intercept=False, max_iter=2000).fit(np.vstack([X, -X]), np.concatenate([y, 1 - y]))
         pred[te.to_numpy()] = lr.predict_proba(df.loc[te, feats].fillna(0).to_numpy())[:, 1]
     return pred
 

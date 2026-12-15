@@ -37,7 +37,7 @@ class StackingEnsemble:
     def fit(self, P: pd.DataFrame, ctx: pd.DataFrame, y: np.ndarray) -> "StackingEnsemble":
         X = np.vstack([self._meta(P, ctx), self._meta(P, ctx, flip=True)])
         yy = np.concatenate([y, 1 - y])
-        self.lr = LogisticRegression(C=self.C, fit_intercept=False, max_iter=5000).fit(X, yy)
+        self.lr = LogisticRegression(alpha=1 / self.C, fit_intercept=False, max_iter=5000).fit(X, yy)
         return self
 
     def predict(self, P: pd.DataFrame, ctx: pd.DataFrame) -> np.ndarray:

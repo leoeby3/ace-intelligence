@@ -2,9 +2,12 @@
 
 A bundle = all fitted base models + stacking meta-model for one tour, trained on all
 seasons up to the data cut-off, plus the walk-forward metrics that justified it.
-Promotion rule: a challenger becomes champion only if its walk-forward log loss on
-the common evaluation window is not worse than the champion's by more than 0.001
-(or there is no champion). Every version is kept on disk; rollback re-promotes the
+Promotion rule (like-for-like): the current champion is scored on every match played
+after its training cut-off (genuinely out-of-sample for it), and the challenger's
+walk-forward ensemble predictions for exactly the same matches are compared with it.
+The challenger is promoted unless its log loss there is worse by more than 0.001.
+With fewer than MIN_GATE_N such matches, the comparison falls back to the two
+versions' full walk-forward log loss (flagged in the version notes). Every version is kept on disk; rollback re-promotes the
 previous champion.
 """
 from __future__ import annotations
@@ -30,6 +33,31 @@ from ace.models.library import all_models
 
 log = get_logger(__name__)
 PROMOTION_TOLERANCE = 0.001
+MIN_GATE_N = 300
+
+
+def _gate(champ, f: pd.DataFrame, oof: pd.DataFrame) -> dict | None:
+    """Champion vs challenger on the same matches the champion never saw."""
+    try:
+        old = joblib.load(champ["artifact_path"])
+    except Exception as e:  # missing artifact: cannot run the gate
+        log.warning("gate: cannot load champion artifact: %s", e)
+        return None
+    cut = pd.Timestamp(old["data_as_of"])
+    new = oof.dropna(subset=["ensemble"]).merge(f[["match_id", "match_date"]], on="match_id")
+    new = new[pd.to_datetime(new["match_date"]) > cut]
+    if len(new) < MIN_GATE_N:
+        return {"n": int(len(new))}
+    df = f.set_index("match_id").loc[new["match_id"]].reset_index()
+    P = pd.DataFrame({n: m.predict(df) for n, m in old["models"].items() if n != "random"})
+    p_old = old["ensemble"].predict(P[old["ensemble"].base], context_flags(df))
+    y = new["y"].to_numpy()
+
+    def ll(p):
+        p = np.clip(np.asarray(p, float), 1e-4, 1 - 1e-4)
+        return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+    return {"n": int(len(new)), "champion_ll": ll(p_old), "challenger_ll": ll(new["ensemble"]),
+            "since": str(cut.date())}
 
 
 def train_bundle(tour: str, backtest_summary: dict | None = None) -> dict:
@@ -58,11 +86,12 @@ def train_bundle(tour: str, backtest_summary: dict | None = None) -> dict:
         lb = backtest_summary[tour]["leaderboard"]
         metrics = {"leaderboard": lb, "eval_years": backtest_summary[tour]["eval_years"],
                    "ensemble": next((r for r in lb if r["model"] == "ensemble"), None)}
-    vid = register(tour, path, cfg, metrics, ens.weights())
+    vid = register(tour, path, cfg, metrics, ens.weights(), f=f, oof=oof)
     return {"version_id": vid, "path": str(path)}
 
 
-def register(tour: str, path: Path, cfg: dict, metrics: dict, weights: dict) -> int:
+def register(tour: str, path: Path, cfg: dict, metrics: dict, weights: dict,
+             f: pd.DataFrame | None = None, oof: pd.DataFrame | None = None) -> int:
     init_db()
     eng = get_engine()
     with eng.begin() as conn:
@@ -71,11 +100,18 @@ def register(tour: str, path: Path, cfg: dict, metrics: dict, weights: dict) -> 
         new_ll = (metrics.get("ensemble") or {}).get("log_loss")
         promote = True
         reason = "no champion"
-        if champ is not None:
+        gate = _gate(champ, f, oof) if (champ is not None and f is not None and oof is not None) else None
+        if gate and "champion_ll" in gate:
+            promote = gate["challenger_ll"] <= gate["champion_ll"] + PROMOTION_TOLERANCE
+            reason = (f"same {gate['n']} matches since {gate['since']}: challenger log loss "
+                      f"{gate['challenger_ll']:.4f} vs champion {gate['champion_ll']:.4f}")
+            metrics = {**metrics, "promotion_gate": gate}
+        elif champ is not None:
             old_ll = ((champ["metrics"] or {}).get("ensemble") or {}).get("log_loss")
             if new_ll is not None and old_ll is not None:
                 promote = new_ll <= old_ll + PROMOTION_TOLERANCE
-                reason = f"walk-forward log loss {new_ll:.4f} vs champion {old_ll:.4f}"
+                reason = (f"walk-forward log loss {new_ll:.4f} vs champion {old_ll:.4f} (different windows; "
+                          f"only {gate['n'] if gate else 0} matches since champion cut-off)")
             else:
                 reason = "metrics unavailable; promoted (newer data)"
         vid = conn.execute(insert(schema.model_versions).values(

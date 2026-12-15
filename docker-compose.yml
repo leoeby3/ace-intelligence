@@ -1,0 +1,12 @@
+# Local Postgres for ACE Intelligence. `docker compose up -d` then `ace init-db`.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ace
+      POSTGRES_PASSWORD: ace
+      POSTGRES_DB: ace
+    ports: ["5432:5432"]
+    volumes: ["ace-pg:/var/lib/postgresql/data"]
+volumes:
+  ace-pg:

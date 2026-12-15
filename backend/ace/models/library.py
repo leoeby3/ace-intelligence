@@ -66,7 +66,7 @@ class RankModel(Model):
         x = self._x(df)
         both = np.concatenate([x, -x])
         y = np.concatenate([df["y"].to_numpy(), 1 - df["y"].to_numpy()])
-        self.lr = LogisticRegression(fit_intercept=False, C=10).fit(both.reshape(-1, 1), y)
+        self.lr = LogisticRegression(fit_intercept=False, alpha=0.1).fit(both.reshape(-1, 1), y)
         return self
 
     @staticmethod
@@ -177,7 +177,7 @@ class LogisticModel(MLModel):
 
     def make(self):
         return make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
-                             LogisticRegression(C=0.05, max_iter=2000))
+                             LogisticRegression(alpha=20.0, max_iter=2000))
 
     def importance(self):
         lr = self.est[-1]
@@ -200,7 +200,7 @@ class BayesianLogisticModel(MLModel):
         y = np.concatenate([df["y"].to_numpy(), sw["y"].to_numpy()])
         self.prep = make_pipeline(SimpleImputer(strategy="median"), StandardScaler()).fit(X)
         Z = self.prep.transform(X)
-        lr = LogisticRegression(C=self.prior_var, fit_intercept=False, max_iter=3000).fit(Z, y)
+        lr = LogisticRegression(alpha=1 / self.prior_var, fit_intercept=False, max_iter=3000).fit(Z, y)
         self.w = lr.coef_[0]
         p = expit(Z @ self.w)
         H = (Z * (p * (1 - p))[:, None]).T @ Z + np.eye(Z.shape[1]) / self.prior_var

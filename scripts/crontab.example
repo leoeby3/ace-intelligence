@@ -1,0 +1,7 @@
+# ACE Intelligence schedule (times in UTC). Install with `crontab scripts/crontab.example`
+# after adjusting ACE_HOME. Logs go to $ACE_HOME/artifacts/logs/.
+ACE_HOME=/opt/ace-intelligence
+# every 3 hours: discover fixtures, grade finished matches, forecast new ones
+7 */3 * * *  cd $ACE_HOME/backend && mkdir -p ../artifacts/logs && ace daily   >> ../artifacts/logs/daily.log 2>&1
+# Mondays 04:23: refresh archives, recompute ratings, backtest, retrain, research (~1h)
+23 4 * * 1   cd $ACE_HOME/backend && mkdir -p ../artifacts/logs && ace retrain >> ../artifacts/logs/retrain.log 2>&1
