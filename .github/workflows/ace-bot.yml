@@ -47,6 +47,8 @@ jobs:
       MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '23 3 * * 1' && 'retrain' || 'tick') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0     # full history: the status step needs the time of the last status commit
 
       - uses: actions/setup-python@v5
         with:
