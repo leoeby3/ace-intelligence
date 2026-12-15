@@ -179,8 +179,9 @@ def analyse(i: int, scored: dict, names: tuple[str, str], fx: dict | None = None
         if r[f"{side}_ret_recent"] > 0:
             factors.append(f"{nm} retired from their most recent match (within 30 days) — possible fitness issue.")
         if r[f"{side}_m7"] >= 4:
-            factors.append(f"{nm} has played {int(r[f'{side}_m7'])} matches in the last 7 days "
-                           f"({r[f'{side}_min7'] / 60:.1f} h recorded on court).")
+            mins = r[f"{side}_min7"]
+            on_court = f" ({mins / 60:.1f} h on court)" if mins == mins else " (match durations not recorded)"
+            factors.append(f"{nm} has played {int(r[f'{side}_m7'])} matches in the last 7 days{on_court}.")
         if r[f"{side}_days_since"] >= 45 and r[f"{side}_days_since"] < 999:
             factors.append(f"{nm} has not played for {int(r[f'{side}_days_since'])} days (rust / possible injury layoff).")
         if r[f"{side}_prev_min_same_event"] >= 180:

@@ -324,7 +324,7 @@ def tournament_history(tour: str, tourney_id: str):
                             {ROUND_ORDER_SQL} AS ro
                      FROM matches m JOIN players wp ON wp.id = m.winner_id JOIN players lp ON lp.id = m.loser_id
                      LEFT JOIN backtest_predictions bp ON bp.match_id = m.id AND bp.model = 'ensemble' AND bp.run_id = :r
-                     WHERE m.tour = :t AND m.tourney_id = :tid AND m.round NOT LIKE 'Q%%'
+                     WHERE m.tour = :t AND m.tourney_id = :tid AND m.round !~ '^Q[0-9]$'
                      ORDER BY ro, m.match_num""", {"t": tour, "tid": tourney_id, "r": rid})
     return {"matches": records(d.drop(columns=["ro"]))}
 

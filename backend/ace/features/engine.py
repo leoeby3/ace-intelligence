@@ -88,6 +88,13 @@ class PlayerState:
     rank_points: float = np.nan
 
 
+def _minutes_in(recent, day: int, window: int) -> float:
+    ms = [r[4] for r in recent if day - r[0] <= window]
+    if any(m != m for m in ms):
+        return float("nan")
+    return float(sum(ms))
+
+
 def k_factor(n: int, p: EloParams) -> float:
     return p.k_num / ((n + p.k_offset) ** p.k_shape)
 
@@ -215,9 +222,12 @@ class FeatureEngine:
             "m7": sum(1 for r in recent if day - r[0] <= 7),
             "m14": sum(1 for r in recent if day - r[0] <= 14),
             "m30": sum(1 for r in recent if day - r[0] <= 30),
-            "min3": float(sum(r[4] for r in recent if day - r[0] <= 3 and r[4] == r[4])),
-            "min7": float(sum(r[4] for r in recent if day - r[0] <= 7 and r[4] == r[4])),
-            "prev_min_same_event": float(last[4]) if (last and last[5] == tkey and last[4] == last[4]) else 0.0,
+            # minutes played: unknown (NaN) if any match in the window lacks a duration, so that a
+            # change in data coverage (e.g. WTA durations only from 2016) is not read as "rested"
+            "min3": _minutes_in(recent, day, 3),
+            "min7": _minutes_in(recent, day, 7),
+            "prev_min_same_event": (float(last[4]) if last[4] == last[4] else np.nan)
+            if (last and last[5] == tkey) else 0.0,
             "ret_recent": 1.0 if (last and last[6] and day - last[0] <= 30) else 0.0,
             "tour_main_n": s.tour_main_n,
         }

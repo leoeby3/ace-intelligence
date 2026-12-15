@@ -26,3 +26,11 @@ def test_five_set_straight():
 def test_garbage_is_flagged_not_crashing():
     for bad in (None, "", float("nan"), "abc"):
         parse_score(bad)  # must not raise
+
+
+def test_quarter_finals_are_not_qualifying():
+    from ace.processing.canonical import is_qual_round, level_group
+    assert is_qual_round("Q1") and is_qual_round("q3")
+    assert not is_qual_round("QF") and not is_qual_round("R16")
+    assert level_group("atp", "G", "QF", "main") == "slam"
+    assert level_group("atp", "A", "Q2", "qual_chall_itf") == "qual"

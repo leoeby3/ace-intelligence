@@ -38,9 +38,16 @@ _INDOOR_RE = re.compile("|".join(re.escape(p) for p in INDOOR_PATTERNS))
 STAT_COLS = ["ace", "df", "svpt", "1stIn", "1stWon", "2ndWon", "SvGms", "bpSaved", "bpFaced"]
 
 
+_QUAL_RE = re.compile(r"^Q\d$")
+
+
+def is_qual_round(rnd: object) -> bool:
+    return isinstance(rnd, str) and bool(_QUAL_RE.match(rnd.strip().upper()))
+
+
 def level_group(tour: str, level: str, rnd: str, file_kind: str) -> str:
     lv = str(level)
-    if isinstance(rnd, str) and rnd.startswith("Q"):
+    if is_qual_round(rnd):  # Q1..Q4 — NOT "QF" (quarter-final)
         return "qual"
     if lv == "G":
         return "slam"
@@ -127,7 +134,7 @@ def _common_frame(m: pd.DataFrame) -> pd.DataFrame:
     out["indoor"] = (m["surface"].astype(str).str.lower().eq("carpet")
                      | m["tourney_name"].astype(str).str.lower().str.contains(_INDOOR_RE))
     out["level"] = m["tourney_level"].astype(str)
-    out["round"] = m["round"].astype(str).where(m["round"].notna(), "R32")
+    out["round"] = m["round"].astype(str).str.strip().str.upper().where(m["round"].notna(), "R32")
     out["level_group"] = [level_group(t, l, r, k) for t, l, r, k in
                           zip(m["tour"], m["tourney_level"], out["round"], m["file_kind"])]
     out["draw_size"] = pd.to_numeric(m["draw_size"], errors="coerce")
