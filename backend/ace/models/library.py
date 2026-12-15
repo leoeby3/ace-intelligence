@@ -148,13 +148,32 @@ class MLModel(Model):
     def make(self):
         raise NotImplementedError
 
+    MIN_ACTIVE_SHARE = 0.01
+
     def _X(self, df):
         X = build_matrix(df)
         if not hasattr(self, "cols"):
             self.cols = list(X.columns)
-        return X[self.cols]
+        X = X[self.cols]
+        inactive = getattr(self, "inactive", [])
+        if inactive:
+            X = X.copy()
+            X[inactive] = 0.0
+        return X
+
+    def _set_inactive(self, df) -> None:
+        """Neutralise features that are (almost) never populated in the training data.
+
+        Guards against data-coverage shifts: e.g. WTA match durations exist only from 2016, so
+        a model trained on 2011-2015 would otherwise extrapolate a near-constant column.
+        """
+        self.inactive = []
+        X = self._X(df)
+        share = (X.fillna(0) != 0).mean()
+        self.inactive = [c for c in self.cols if share[c] < self.MIN_ACTIVE_SHARE]
 
     def fit(self, df):
+        self._set_inactive(df)
         sw = swap(df)
         X = pd.concat([self._X(df), self._X(sw)], ignore_index=True)
         y = np.concatenate([df["y"].to_numpy(), sw["y"].to_numpy()])
@@ -195,6 +214,7 @@ class BayesianLogisticModel(MLModel):
     prior_var = 0.05
 
     def fit(self, df):
+        self._set_inactive(df)
         sw = swap(df)
         X = pd.concat([self._X(df), self._X(sw)], ignore_index=True)
         y = np.concatenate([df["y"].to_numpy(), sw["y"].to_numpy()])

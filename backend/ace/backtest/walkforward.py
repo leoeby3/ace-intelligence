@@ -14,7 +14,7 @@ import time
 
 import numpy as np
 import pandas as pd
-from sqlalchemy import insert, update
+from sqlalchemy import insert, select, text, update
 
 from ace.backtest.metrics import metrics, slices
 from ace.config import get_logger, settings
@@ -124,18 +124,32 @@ def leaderboard(tour: str, oof: pd.DataFrame, feats: pd.DataFrame) -> dict:
             "market_n": int(len(mk)), "slices": detail, "yearly_log_loss": yearly}
 
 
-def run(tours: tuple[str, ...] | None = None, label: str = "walkforward", persist: bool = True) -> dict:
+def run(tours: tuple[str, ...] | None = None, label: str = "walkforward", persist: bool = True,
+        update_run_id: int | None = None) -> dict:
+    """Walk-forward backtest. With update_run_id, re-run only the given tours inside an
+    existing run: that run's predictions for those tours are replaced and its summary merged."""
     init_db()
     eng = get_engine()
     summary = {}
-    with eng.begin() as conn:
-        run_id = conn.execute(insert(schema.backtest_runs).values(
-            label=label, status="running",
-            config=jsonable({"train_start": TRAIN_START, "first_test": FIRST_TEST,
-                             "refit": "yearly expanding window"})
-        ).returning(schema.backtest_runs.c.id)).scalar_one()
+    if update_run_id is not None:
+        run_id = update_run_id
+        with eng.connect() as conn:
+            prev = conn.execute(select(schema.backtest_runs.c.summary).where(
+                schema.backtest_runs.c.id == run_id)).scalar_one()
+        summary = dict(prev or {})
+    else:
+        with eng.begin() as conn:
+            run_id = conn.execute(insert(schema.backtest_runs).values(
+                label=label, status="running",
+                config=jsonable({"train_start": TRAIN_START, "first_test": FIRST_TEST,
+                                 "refit": "yearly expanding window"})
+            ).returning(schema.backtest_runs.c.id)).scalar_one()
     for tour in tours or settings.tours:
         res = run_tour(tour)
+        if persist and update_run_id is not None:
+            with eng.begin() as conn:
+                conn.execute(text("DELETE FROM backtest_predictions WHERE run_id = :r AND match_id = ANY(:ids)"),
+                             {"r": run_id, "ids": [int(i) for i in res["oof"]["match_id"].unique()]})
         feats = prepare(tour)
         lb = leaderboard(tour, res["oof"], feats)
         lb.update({"importances": res["importances"], "ensemble_weights": res["ensemble_weights"],
