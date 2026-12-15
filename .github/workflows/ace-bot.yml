@@ -41,7 +41,6 @@ jobs:
           --health-cmd "pg_isready -U ace" --health-interval 5s --health-timeout 5s --health-retries 30
     env:
       ACE_DATABASE_URL: postgresql+psycopg://ace:ace@localhost:5432/ace
-      PG_EXEC: docker exec -i ${{ job.services.postgres.id }}
       MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || (github.event.schedule == '23 3 * * 1' && 'retrain' || 'tick') }}
     steps:
       - uses: actions/checkout@v4
@@ -68,6 +67,8 @@ jobs:
 
       - name: Run bot (${{ env.MODE }})
         run: bash scripts/bot.sh "$MODE"
+        env:
+          PG_EXEC: docker exec -i ${{ job.services.postgres.id }}
 
       - name: Save state
         uses: actions/cache/save@v4
