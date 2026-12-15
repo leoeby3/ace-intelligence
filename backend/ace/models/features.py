@@ -99,4 +99,19 @@ def context_flags(df: pd.DataFrame) -> pd.DataFrame:
     c["bo5"] = (df["best_of"] == 5).astype(float)
     c["low_data"] = (np.minimum(df["p1_elo_n"], df["p2_elo_n"]) < 40).astype(float)
     c["slam_or_masters"] = df["level_group"].isin(["slam", "masters"]).astype(float)
+    try:  # situation signals from the external features (zeros when the raw columns are absent)
+        from ace.external.features import derive
+        dv = derive(df)
+        for k in ("injury_return", "returning", "jetlag"):
+            c[f"sit_{k}"] = np.asarray(dv[k], float)
+
+        def early(side, injury):  # first 3 match-days back from a >=120-day (or injury) layoff
+            g = lambda n, d: pd.to_numeric(df.get(f"{side}_{n}", d), errors="coerce").fillna(d).to_numpy(float)
+            back = g("days_played_since_return", 1e4) <= 3
+            return (back & (g("layoff_after_retwo", 0) == 1)) if injury else (back & (g("layoff_days", 0) >= 120))
+        c["sit_injury_early"] = early("p1", True).astype(float) - early("p2", True)
+        c["sit_layoff_early"] = early("p1", False).astype(float) - early("p2", False)
+    except Exception:
+        for k in ("injury_return", "returning", "jetlag", "injury_early", "layoff_early"):
+            c[f"sit_{k}"] = 0.0
     return c

@@ -112,11 +112,50 @@ illustrative. Reproduce with the commands in the README.
   - this report
 - Docker Compose, a database setup script and an example crontab are included.
 
+## Phase 13 · External factors and self-correction (added 2026-12-15)
+
+**What was collected** (polite collectors, `ace crawl`, every request in `crawl_log`; see DATA_SOURCES.md):
+- 1,370 venues geocoded for 18,607 of 19,044 tournament editions (Slams/Masters 100%).
+- 1,971 weather stations; daily weather for 696,135 matches (max temperature) and 534,175 (wind).
+- 115,312 availability events reconstructed from results since 1968: 23,748 retirements, 3,871 walkovers,
+  87,693 returns from a layoff.
+- ESPN and BBC news every 30 min, tagged for injury/withdrawal/return. This accumulates from 2026-12-15
+  (no historical archive is reachable).
+
+**What the data says** (walk-forward, paired bootstrap, out-of-sample):
+
+| Factor | Effect on its own | Adds to the full model? | Action |
+|---|---|---|---|
+| Back from an injury layoff (first 3 match-days) | ATP players win 39.0% where v1 predicted 53.7% (n=264, p=2e-7); WTA 42.2% vs 49.8% | ATP yes | Features + ATP situation correction |
+| Back from a 4+ month layoff | ATP 29.1% vs 37.4% predicted (n=571) | ATP yes | Same |
+| Jet lag ≥6 h, first day at the event | −1.6 pp vs prediction (ATP, n=5,008, p=0.01) | Tiny | Feature kept (in v2) |
+| Travel ≥5,000 km, first day | −1.6 pp (ATP) | Tiny | Feature kept |
+| Heat ≥32 °C / altitude ≥1,000 m | Favourites −2.5 pp / −3.2 pp vs Elo (ATP) | No (CI ±0.00016) | Not added (E7) |
+| News injury reports | Too recent to test | — | Lowers confidence only (E3) |
+
+**Model v2** (backtest run 3, identical matches as v1, ensemble evaluation 2014+ ATP / 2016+ WTA):
+
+| Tour | v1 log loss / acc. | v2 log loss / acc. | Paired difference (95% CI) |
+|---|---|---|---|
+| ATP (n=33,161) | 0.58934 / 67.72% | **0.58845 / 67.84%** | −0.00089 (availability/travel features −0.00054 [−0.00105, −0.00003], situation correction a further −0.00035 [−0.00062, −0.00008]) |
+| WTA (n=26,184) | 0.59954 / 67.20% | 0.59946 / 67.19% | −0.00009 [−0.00050, +0.00032]: neutral; CatBoost alone −0.00097 [−0.00158, −0.00033] |
+
+The ATP model's error on players returning from injury fell from −14.7 pp (v1) to −2.7 pp. The situation
+correction was chosen on ATP and **not** confirmed on WTA (+0.00008, CI includes 0), so it is applied to
+ATP only (E10). Gains are small in aggregate because these situations are rare, but large on the matches
+where they occur (for example, a top player's first match back from surgery).
+
+**Self-correction machinery:**
+- The weakness scan now includes these situations, so a new systematic error shows up in research automatically.
+- Shadow versions and the live gate (E8): every live match is also scored by the newest challenger and the
+  previous champion. A version replaces the champion only on a significant live win over ≥300 shared matches.
+- Always-on bot on GitHub Actions (E9): collectors every 30 min, retrain weekly, `docs/STATUS.md` twice a day.
+
 ## Missing dependencies / known limitations
-- **No injury, weather, travel or shot-level data**: not available from any reachable open source (see DATA_SOURCES.md). The closing-market gap quantifies how much this matters.
+- **No medical injury data, historical news or shot-level data**: injury history is reconstructed from results; news is collected only from 2026-12-15. Open-Meteo forecasts are blocked from the build environment (station climatology is used instead).
 - **Odds only from 2025**, so the market benchmark covers two seasons.
 - **WTA history starts in 2010** in the available mirror (ATP 1985); WTA match durations start in 2016.
 - **Fixture feed has no surface**: it is resolved from history, and unresolved events are flagged.
 - **Ratings between retrains**: `ace daily` grades and forecasts but does not fold fixture-feed results into ratings; `ace retrain` (weekly) recomputes everything from the curated archives.
-- **Scheduling**: the cloud build container is ephemeral, so the cron schedule (`scripts/crontab.example`) must be installed on a persistent host.
+- **Scheduling**: the build container is ephemeral; the always-on loop runs on GitHub Actions (`.github/workflows/ace-bot.yml`). The Actions cache can be evicted, in which case the bot rebuilds from public sources and loses only collected news history.
 - **Licence**: the Sackmann data is CC BY-NC-SA 4.0, so the system and its outputs are non-commercial.

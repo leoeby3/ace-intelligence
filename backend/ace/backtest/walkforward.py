@@ -76,26 +76,68 @@ def run_tour(tour: str, models_filter: list[str] | None = None, last_year: int |
         oof_parts.append(part)
     oof = pd.concat(oof_parts, ignore_index=True)
 
-    # ---------------- ensemble (walk-forward over OOF predictions) --------------
     base = [m.name for m in models if m.name not in ENSEMBLE_EXCLUDE]
+    ens_weights = stack(tour, oof, f, base)
+    oof.to_parquet(artifact_dir() / f"oof_{tour}.parquet")
+    return {"oof": oof, "importances": importances, "ensemble_weights": ens_weights,
+            "timing_s": {k: round(v, 1) for k, v in timing.items()}, "years": years,
+            "base_models": base}
+
+
+def stack(tour: str, oof: pd.DataFrame, f: pd.DataFrame, base: list[str]) -> dict:
+    """Ensemble walk-forward over the base models' OOF predictions (in place); returns the last weights."""
+    from scipy.special import expit
+    from ace.models.ensemble import SITUATIONS_BY_TOUR
+    from ace.models.library import logit
     ctx_all = context_flags(f.set_index("match_id").loc[oof["match_id"]].reset_index())
     ctx_all.index = oof.index
+    years = sorted(oof["year"].unique())
     oof["ensemble"] = np.nan
     ens_weights = {}
     for Y in years[2:]:
         tr = oof["year"] < Y
         te = oof["year"] == Y
-        ens = StackingEnsemble(base).fit(oof.loc[tr, base], ctx_all[tr], oof.loc[tr, "y"].to_numpy())
+        ens = StackingEnsemble(base, situations=SITUATIONS_BY_TOUR.get(tour, [])).fit(
+            oof.loc[tr, base], ctx_all[tr], oof.loc[tr, "y"].to_numpy())
         oof.loc[te, "ensemble"] = ens.predict(oof.loc[te, base], ctx_all[te])
         ens_weights = ens.weights()
     # simple average of logits (for comparison: is stacking justified?)
-    from ace.models.library import logit
-    from scipy.special import expit
     oof["simple_average"] = expit(np.mean([logit(oof[b]) for b in base], axis=0))
-    oof.to_parquet(artifact_dir() / f"oof_{tour}.parquet")
-    return {"oof": oof, "importances": importances, "ensemble_weights": ens_weights,
-            "timing_s": {k: round(v, 1) for k, v in timing.items()}, "years": years,
-            "base_models": base}
+    return ens_weights
+
+
+def restack(tour: str, run_id: int) -> dict:
+    """Re-run only the ensemble stage of a stored backtest (e.g. after changing the meta-model)."""
+    eng = get_engine()
+    p = artifact_dir() / f"oof_{tour}.parquet"
+    oof = pd.read_parquet(p)
+    f = prepare(tour)
+    base = [m for m in oof.columns if m not in ENSEMBLE_EXCLUDE and m not in ("match_id", "year", "y", "ensemble",
+                                                                              "simple_average")]
+    weights = stack(tour, oof, f, base)
+    oof.to_parquet(p)
+    with eng.begin() as conn:
+        conn.execute(text("""DELETE FROM backtest_predictions WHERE run_id = :r AND model IN ('ensemble', 'simple_average')
+                             AND match_id = ANY(:ids)"""), {"r": run_id, "ids": [int(i) for i in oof["match_id"]]})
+        summary = dict(conn.execute(select(schema.backtest_runs.c.summary).where(
+            schema.backtest_runs.c.id == run_id)).scalar_one() or {})
+    long = oof.melt(id_vars=["match_id", "year", "y"], value_vars=["ensemble", "simple_average"], var_name="model",
+                    value_name="prob_p1").dropna(subset=["prob_p1"])
+    long["prob_winner"] = np.where(long["y"] == 1, long["prob_p1"], 1 - long["prob_p1"])
+    long["run_id"] = run_id
+    copy_dataframe(long[["run_id", "match_id", "model", "prob_winner"]], "backtest_predictions", eng)
+    lb = leaderboard(tour, oof, f)
+    old = summary.get(tour, {})
+    lb.update({k: old[k] for k in ("importances", "timing_s", "base_models") if k in old})
+    lb["ensemble_weights"] = weights
+    summary[tour] = lb
+    with eng.begin() as conn:
+        conn.execute(update(schema.backtest_runs).where(schema.backtest_runs.c.id == run_id).values(
+            summary=jsonable(summary)))
+    with open(artifact_dir() / "backtest_summary.json", "w") as fh:
+        json.dump(jsonable({k: v for k, v in summary.items() if k != "run_id"}), fh, indent=1)
+    log_event("backtest", "restack", {"run_id": run_id, "tour": tour})
+    return lb
 
 
 def leaderboard(tour: str, oof: pd.DataFrame, feats: pd.DataFrame) -> dict:

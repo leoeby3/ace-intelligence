@@ -67,6 +67,14 @@ Database-backed tests skip themselves if Postgres is not loaded.
 (`ACE_DATABASE_URL`, `ACE_DATA_DIR`, `ACE_ARTIFACT_DIR`, mirror URLs, `ACE_HTTP_MIN_INTERVAL`; see
 `backend/ace/config.py`).
 
+### Always-on bot (GitHub Actions)
+
+`.github/workflows/ace-bot.yml` runs the whole loop with no server: collectors and forecasts every 30 minutes,
+a full retrain every Monday (backtest → backtest gate → research), and the live gate that lets a shadow model
+version replace the champion only after it clearly wins on graded live matches. Progress is published to
+[`docs/STATUS.md`](docs/STATUS.md) about twice a day. Run it by hand from the Actions tab ("Run workflow",
+mode `tick`, `retrain` or `bootstrap`). The same steps run on any Linux server with `scripts/bot.sh`.
+
 ## Dashboard sections
 
 | Section | Contents |

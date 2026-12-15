@@ -71,7 +71,8 @@ def train_bundle(tour: str, backtest_summary: dict | None = None) -> dict:
     oof = pd.read_parquet(artifact_dir() / f"oof_{tour}.parquet")
     base = [n for n in models if n not in ENSEMBLE_EXCLUDE]
     ctx = context_flags(f.set_index("match_id").loc[oof["match_id"]].reset_index())
-    ens = StackingEnsemble(base).fit(oof[base], ctx, oof["y"].to_numpy())
+    from ace.models.ensemble import SITUATIONS_BY_TOUR
+    ens = StackingEnsemble(base, situations=SITUATIONS_BY_TOUR.get(tour, [])).fit(oof[base], ctx, oof["y"].to_numpy())
     cfg = {"models": list(models), "ensemble_base": base, "train_start": TRAIN_START[tour],
            "train_end": str(f["match_date"].max().date()), "n_train": int(len(train))}
     version = hashlib.sha1(json.dumps(cfg, sort_keys=True).encode()).hexdigest()[:10]
