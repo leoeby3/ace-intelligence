@@ -149,7 +149,7 @@ where they occur (for example, a top player's first match back from surgery).
 - The weakness scan now includes these situations, so a new systematic error shows up in research automatically.
 - Shadow versions and the live gate (E8): every live match is also scored by the newest challenger and the
   previous champion. A version replaces the champion only on a significant live win over ≥300 shared matches.
-- Always-on bot on GitHub Actions (E9): collectors every 30 min, retrain weekly, `docs/STATUS.md` twice a day.
+- Always-on bot on GitHub Actions (E9): collectors every 30 min, retrain weekly, `docs/STATUS.md` hourly when something changed.
 
 ## Missing dependencies / known limitations
 - **No medical injury data, historical news or shot-level data**: injury history is reconstructed from results; news is collected only from 2026-12-15. Open-Meteo forecasts are blocked from the build environment (station climatology is used instead).

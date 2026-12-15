@@ -3,7 +3,7 @@
 #   Mondays      : full retrain (results refresh, walk-forward backtest, promotion gate, research programme)
 # State (database dump + models + data cache) is carried between runs in the Actions cache; if it is ever
 # lost, the next run rebuilds everything from the public sources (~2 h). docs/STATUS.md is committed
-# about twice a day so progress can be followed from the GitHub app.
+# hourly when something changed so progress can be followed from the GitHub app.
 name: ace-bot
 
 on:
@@ -79,13 +79,19 @@ jobs:
           path: state
           key: ace-state-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Publish status (about twice a day)
+      - name: Publish status (hourly, only when something changed)
         run: |
           last=$(git log -1 --format=%ct -- docs/STATUS.md 2>/dev/null || echo 0)
-          if [ "$MODE" != tick ] || [ $(( $(date +%s) - ${last:-0} )) -gt 43000 ]; then
+          age=$(( $(date +%s) - ${last:-0} ))
+          # ignore the "Updated automatically" timestamp line when checking for real changes
+          changed=$(git diff -U0 -- docs/STATUS.md | grep -E '^[+-][^+-]' | grep -vc 'Updated automatically' || true)
+          if [ ! -f docs/STATUS.md ]; then exit 0; fi
+          if [ "$MODE" != tick ] || { [ "$age" -gt 3300 ] && [ "${changed:-0}" -gt 0 ]; } || ! git ls-files --error-unmatch docs/STATUS.md >/dev/null 2>&1; then
             git config user.name "ace-bot"
             git config user.email "ace-bot@users.noreply.github.com"
             git add docs/STATUS.md
             git commit -m "bot: status $(date -u +%Y-%m-%dT%H:%MZ) ($MODE)" || exit 0
             for i in 1 2 3 4; do git pull --rebase --autostash -q && git push -q && break; sleep $((i * 5)); done
+          else
+            echo "status not published (age ${age}s, changed lines ${changed:-0})"
           fi
