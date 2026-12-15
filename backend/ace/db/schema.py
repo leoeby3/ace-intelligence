@@ -245,3 +245,116 @@ update_log = Table(
     Column("event", String(64)),
     Column("detail", JSON),
 )
+
+# ---------------------------------------------------------------------------
+# External factors (venues, weather, travel, availability/injury, news).
+# Every row records where it came from; see docs/DATA_SOURCES.md.
+# ---------------------------------------------------------------------------
+
+venues = Table(
+    "venues", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("geonameid", BigInteger, unique=True),
+    Column("city", String(128)),
+    Column("country", String(2)),
+    Column("lat", Float),
+    Column("lon", Float),
+    Column("elevation_m", Float),
+    Column("timezone", String(64)),
+    Column("source", String(32), default="geonames"),
+)
+
+tourney_venues = Table(
+    "tourney_venues", metadata,
+    Column("tour", String(3), primary_key=True),
+    Column("tourney_id", String(64), primary_key=True),
+    Column("tourney_name", String(128)),
+    Column("year", Integer),
+    Column("start_date", Date),
+    Column("end_date", Date),
+    Column("venue_id", Integer, ForeignKey("venues.id")),
+    Column("method", String(32)),
+    Column("confidence", Float),
+)
+
+weather_stations = Table(
+    "weather_stations", metadata,
+    Column("id", String(16), primary_key=True),  # Meteostat station id
+    Column("name", String(128)),
+    Column("country", String(2)),
+    Column("lat", Float),
+    Column("lon", Float),
+    Column("elevation_m", Float),
+    Column("daily_start", Date),
+    Column("daily_end", Date),
+    Column("fetched_at", DateTime(timezone=True)),
+    Column("status", String(16)),  # pending / ok / missing
+)
+
+venue_stations = Table(
+    "venue_stations", metadata,
+    Column("venue_id", Integer, ForeignKey("venues.id"), primary_key=True),
+    Column("station_id", String(16), primary_key=True),
+    Column("distance_km", Float),
+    Column("rank", Integer),
+)
+
+weather_daily = Table(
+    "weather_daily", metadata,
+    Column("station_id", String(16), primary_key=True),
+    Column("date", Date, primary_key=True),
+    Column("tavg", Float), Column("tmin", Float), Column("tmax", Float),
+    Column("prcp", Float), Column("snow", Float), Column("wdir", Float),
+    Column("wspd", Float), Column("wpgt", Float), Column("pres", Float), Column("tsun", Float),
+)
+
+match_conditions = Table(
+    "match_conditions", metadata,
+    Column("match_id", BigInteger, primary_key=True),
+    Column("venue_id", Integer),
+    Column("station_id", String(16)),
+    Column("station_km", Float),
+    Column("elevation_m", Float),
+    Column("tavg", Float), Column("tmax", Float), Column("prcp", Float),
+    Column("wspd", Float), Column("wpgt", Float), Column("pres", Float),
+)
+
+player_events = Table(
+    "player_events", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("player_id", BigInteger, index=True),
+    Column("event_date", Date, index=True),
+    Column("event_type", String(32)),  # retired / walkover / layoff / news_injury / news_withdrawal / news_return
+    Column("detail", Text),
+    Column("body_part", String(32)),
+    Column("source", String(32)),
+    Column("source_ref", String(256)),
+    Column("confidence", Float),
+    UniqueConstraint("player_id", "event_date", "event_type", "source_ref", name="uq_player_event"),
+)
+
+news_articles = Table(
+    "news_articles", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("provider", String(32)),
+    Column("external_id", Text),
+    Column("published_at", DateTime(timezone=True), index=True),
+    Column("headline", Text),
+    Column("description", Text),
+    Column("url", Text),
+    Column("fetched_at", DateTime(timezone=True), server_default=func.now()),
+    Column("tags", JSON),
+    Column("player_ids", JSON),
+    UniqueConstraint("provider", "external_id", name="uq_news"),
+)
+
+crawl_log = Table(
+    "crawl_log", metadata,
+    Column("id", Integer, primary_key=True),
+    Column("at", DateTime(timezone=True), server_default=func.now()),
+    Column("job", String(32)),
+    Column("url", Text),
+    Column("status", Integer),
+    Column("bytes", Integer),
+    Column("note", Text),
+)

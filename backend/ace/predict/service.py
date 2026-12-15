@@ -128,9 +128,17 @@ def analyse(i: int, scored: dict, names: tuple[str, str], fx: dict | None = None
     agreement = float(model_agreement(scored["components"].iloc[[i]], base)[0])
     spread = float(np.std([logit(P[m]) for m in base]))
     min_n = int(min(r["p1_elo_n"], r["p2_elo_n"]))
+    ext = None
+    if fx and fx.get("p1_id") is not None:
+        try:
+            from ace.external.live import context as ext_context
+            ext = ext_context(fx, names)
+        except Exception as e:  # external context must never block a forecast
+            log.warning("external context failed: %s", e)
     label, reasons, unc = confidence(p, agreement, min_n, float(scored["bayes_sd"][i]),
                                      bool((fx or {}).get("inferred", False)), spread,
-                                     off_tour=r["level_group"] not in ("slam", "masters", "tour", "finals"))
+                                     off_tour=r["level_group"] not in ("slam", "masters", "tour", "finals"),
+                                     external_flags=(ext or {}).get("confidence_flags"))
     ms = match_summary(r["p1_serve_prob"], r["p2_serve_prob"], int(r["best_of"]))
     contrib = scored["contrib"].iloc[i]
     groups = group_contributions(contrib)
@@ -198,7 +206,12 @@ def analyse(i: int, scored: dict, names: tuple[str, str], fx: dict | None = None
         factors.append("Indoor event (no wind or sun).")
     if (fx or {}).get("inferred"):
         factors.append("Surface could not be matched to a known tournament and was inferred from the calendar.")
-    factors.append("Weather, verified injury reports and travel are not yet modelled (no reliable free source integrated).")
+    if ext:
+        factors.extend(ext["notes"])
+        if not ext["notes"]:
+            factors.append("No injury/withdrawal reports, recent retirements or major travel found for either player.")
+    else:
+        factors.append("External context (news, travel, conditions) unavailable for this forecast.")
 
     # head-to-head
     h2h = {"meetings": int(r["h2h_n"]), "p1_wins": int(r["h2h_a_wins"]), "p2_wins": int(r["h2h_n"] - r["h2h_a_wins"]),
@@ -233,7 +246,7 @@ def analyse(i: int, scored: dict, names: tuple[str, str], fx: dict | None = None
         "model_agreement": agreement, "model_spread_logit": spread, "bayes_logit_sd": float(scored["bayes_sd"][i]),
         "upset_probability": float(upset), "favourite_side": fav_side,
         "summary": summary, "factor_groups": groups, "advantages": adv, "stats": stats,
-        "styles": styles, "h2h": h2h, "external_factors": factors,
+        "styles": styles, "h2h": h2h, "external_factors": factors, "external": ext,
         "sets": {"expected_sets": ms["expected_sets"], "p_straight_sets": ms["p_straight_sets"],
                  "p_decider": ms["p_decider"], "expected_games": ms["expected_games"],
                  "p_tiebreak_in_set": ms["p_tiebreak_in_set"], "sets_dist": ms["sets_dist"],
@@ -269,7 +282,7 @@ def predict_upcoming(horizon_days: int = 10) -> int:
             fixtures.append({"p1_id": r.p1_id, "p2_id": r.p2_id, "date": pd.Timestamp(r.start_time_utc).date(),
                              "surface": r.surface, "best_of": r.best_of, "level_group": r.level,
                              "round": r.round, "indoor": ctx.get("indoor", False), "tournament": r.tournament,
-                             "tkey": ctx.get("matched") or tourney_key(r.tournament), **ctx})
+                             "tkey": ctx.get("matched") or tourney_key(r.tournament), "venue": r.venue, **ctx})
         df = build_rows(tour, fixtures)
         vid, sc = score(tour, df)
         with eng_db.begin() as conn:

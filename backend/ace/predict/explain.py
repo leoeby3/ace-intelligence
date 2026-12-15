@@ -62,7 +62,8 @@ def percentile(ref: np.ndarray, v: float) -> float:
 
 
 def confidence(p: float, agreement: float, min_n: int, bayes_sd: float, inferred: bool,
-               spread: float, off_tour: bool = False) -> tuple[str, list[str], float]:
+               spread: float, off_tour: bool = False,
+               external_flags: list[str] | None = None) -> tuple[str, list[str], float]:
     """Return label, reasons and an uncertainty score in [0,1] (higher = less certain)."""
     reasons = []
     edge = abs(p - 0.5)
@@ -87,6 +88,9 @@ def confidence(p: float, agreement: float, min_n: int, bayes_sd: float, inferred
         unc += 0.15
     if off_tour:
         reasons.append("lower-tier event: the models are trained and validated on tour-level matches only")
+        unc += 0.2
+    for fl in dict.fromkeys(external_flags or []):  # e.g. a fresh injury/withdrawal report
+        reasons.append(fl + " (not yet reflected in the probability)")
         unc += 0.2
     unc = min(1.0, unc)
     if edge < 0.08:

@@ -18,10 +18,13 @@ from sqlalchemy import insert
 from ace.config import get_logger
 from ace.db import schema
 from ace.db.session import get_engine, jsonable, log_event
-from ace.research.studies import STUDIES, Finding
+from ace.research.external_studies import EXTERNAL_STUDIES
+from ace.research.studies import STUDIES as _CORE_STUDIES, Finding
+
+STUDIES = {**_CORE_STUDIES, **EXTERNAL_STUDIES}
 
 log = get_logger(__name__)
-PER_TOUR = {"tour_calibration"}
+PER_TOUR = {"tour_calibration", "news_injury_reports"}
 
 
 def _store(f: Finding) -> None:

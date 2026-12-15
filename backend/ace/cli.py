@@ -14,6 +14,7 @@
   ace daily                   discover + grade + predict           (run every few hours)
   ace retrain                 ingest + features + backtest + train + research (weekly)
   ace serve                   run the API on :8000
+  ace crawl [--once] [--job J]  external-data collector: news, fixtures, weather, venues, availability
 """
 from __future__ import annotations
 
@@ -49,6 +50,9 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("daily")
     p = sub.add_parser("retrain")
     p.add_argument("--offline", action="store_true")
+    p = sub.add_parser("crawl")
+    p.add_argument("--once", action="store_true", help="run the jobs that are due, then exit")
+    p.add_argument("--job", action="append", help="limit to a job (repeatable); implies running it now")
     p = sub.add_parser("serve")
     p.add_argument("--port", type=int, default=8000)
     p.add_argument("--host", default="0.0.0.0")
@@ -61,6 +65,12 @@ def main(argv: list[str] | None = None) -> int:
         from ace.ingest.pipeline import run
         res = run(offline=a.offline)
         print(json.dumps(res.quality, indent=1, default=str))
+    elif a.cmd == "crawl":
+        from ace.external.crawler import run_due, run_forever
+        if a.once or a.job:
+            print(json.dumps(run_due(only=a.job, force=bool(a.job)), indent=1, default=str))
+        else:
+            run_forever()
     elif a.cmd == "features":
         from ace.features.dataset import build_features
         build_features()
