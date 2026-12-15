@@ -145,7 +145,7 @@ upcoming_matches = Table(
     Column("tournament", String(128)),
     Column("tournament_external_id", String(64)),
     Column("surface", String(8)),
-    Column("level", String(4)),
+    Column("level", String(16)),
     Column("best_of", Integer),
     Column("round", String(32)),
     Column("start_time_utc", DateTime(timezone=True)),

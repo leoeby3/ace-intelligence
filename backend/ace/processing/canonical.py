@@ -31,7 +31,7 @@ INDOOR_PATTERNS = [
     "dallas", "st. petersburg", "st petersburg", "moscow", "kremlin", "zagreb", "memphis", "linz",
     "ostrava", "luxembourg", "quebec", "cluj", "transylvania", "wta finals", "lyon", "tallinn",
     "davis cup finals", "billie jean king cup finals", "belgrade 2", "gijon", "nur-sultan", "astana",
-    "almaty", "milan", "riyadh", "jeddah", "doha 2", "brest", "bergamo", "eckental", "ortisei",
+    "almaty", "milan", "riyadh", "limoges", "jeddah", "doha 2", "brest", "bergamo", "eckental", "ortisei",
 ]
 _INDOOR_RE = re.compile("|".join(re.escape(p) for p in INDOOR_PATTERNS))
 

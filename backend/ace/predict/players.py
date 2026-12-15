@@ -51,6 +51,11 @@ class PlayerResolver:
             return self.alias[key]
         pid = self._pick(self.by_full.get((tour, norm(name)), []), country)
         method = "full_name"
+        if pid is None:  # surname-first ordering ("Zhang Shuai" vs "Shuai Zhang")
+            toks = name.split()
+            if len(toks) == 2:
+                pid = self._pick(self.by_full.get((tour, norm(toks[1] + toks[0])), []), country)
+                method = "full_name_reversed"
         if pid is None:
             toks = name.replace("-", " ").split()
             if len(toks) >= 2:
@@ -63,7 +68,7 @@ class PlayerResolver:
         if pid is not None and external_id:
             self.alias[key] = pid
             self.pending.append({"player_id": pid, "provider": provider, "external_id": f"{tour}:{external_id}",
-                                 "alias": name, "confidence": 0.95 if method == "full_name" else 0.8,
+                                 "alias": name, "confidence": {"full_name": 0.95, "full_name_reversed": 0.9}.get(method, 0.8),
                                  "method": method})
         return pid
 

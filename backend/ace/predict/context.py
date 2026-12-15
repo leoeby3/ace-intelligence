@@ -79,9 +79,10 @@ def resolve_tournament(name: str | None, venue: str | None, tour: str, d: date |
     cat = catalogue()
     c = cat[cat["tour"] == tour]
     keys = []
-    for alias, key in ALIASES.items():
-        if alias in n:
-            keys.append(key)
+    # the alias that starts earliest in the name wins, then the longest one
+    # ("next gen atp finals" -> next gen finals, not atp finals)
+    hits = sorted(((n.find(a), -len(a), k) for a, k in ALIASES.items() if a in n))
+    keys.extend(k for _, _, k in hits)
     nk = tourney_key(name or "")
     keys.append(nk)
     keys.append(re.sub(r"\b(open|international|championships?|cup|classic|masters|atp|wta|tennis)\b", "", nk).strip())

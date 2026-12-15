@@ -130,7 +130,9 @@ def matches(tour: str | None = None, surface: str | None = None, tournament: str
     d = pd.DataFrame(_latest_predictions(tour))
     fixtures = read_sql("""SELECT id AS match_id, tour, tournament, surface, round, start_time_utc, status,
                                   p1_name, p2_name, p1_id, p2_id FROM upcoming_matches
-                           WHERE start_time_utc > now() - interval '3 days' AND (p1_id IS NULL OR p2_id IS NULL)""")
+                           WHERE start_time_utc > now() - interval '3 days' AND (p1_id IS NULL OR p2_id IS NULL)
+                             AND status = 'STATUS_SCHEDULED'
+                             AND coalesce(p1_name, 'TBD') <> 'TBD' AND coalesce(p2_name, 'TBD') <> 'TBD'""")
     if d.empty:
         return {"matches": [], "unpredicted": records(fixtures), "tournaments": []}
     if status == "upcoming":
