@@ -339,7 +339,7 @@ function ExternalData() {
         <Stat label="Matches with weather" value={n(c.matches_with_weather)} sub={`${n(c.matches_with_venue)} matches with a located venue`} />
         <Stat label="News articles" value={n(c.news_articles)} sub={`${n(c.requests_24h)} polite requests in the last 24 h`} />
       </div>
-      <div className="grid gap-5 xl:grid-cols-2">
+      <div className="space-y-5">
         <Panel title="Injury, withdrawal & comeback reports" subtitle="Linked only when a player's full name and the injury/withdrawal term are in the same sentence. Shown on forecasts and used to lower confidence; not yet used to change probabilities (see the news study).">
           {news.loading || !news.data ? (
             <Skeleton h={200} />
@@ -373,7 +373,7 @@ function ExternalData() {
             </table>
           )}
         </Panel>
-        <div className="space-y-5">
+        <div className="grid items-start gap-5 xl:grid-cols-3">
           <Panel title="Availability history (all players)" subtitle="Reconstructed from every recorded match, plus news reports">
             <table className="data">
               <thead>
@@ -390,7 +390,7 @@ function ExternalData() {
                     <td>{r.source}</td>
                     <td>{EVENT_LABEL[r.event_type] ?? r.event_type}</td>
                     <td className="num text-right">{n(r.n)}</td>
-                    <td className="num text-right text-ink-400">{r.latest}</td>
+                    <td className="num whitespace-nowrap text-right text-ink-400">{r.latest}</td>
                   </tr>
                 ))}
               </tbody>
@@ -438,7 +438,7 @@ function ExternalData() {
                     <td>{h.host}</td>
                     <td className="num text-right">{n(h.requests)}</td>
                     <td className="num text-right">{n(h.ok)}</td>
-                    <td className="text-right text-ink-400">{fmtTime(h.last)}</td>
+                    <td className="whitespace-nowrap text-right text-ink-400">{fmtTime(h.last)}</td>
                   </tr>
                 ))}
               </tbody>
