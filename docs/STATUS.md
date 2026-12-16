@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-16 15:44 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-16 16:44 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,13 +17,13 @@ _Updated automatically 2026-12-16 15:44 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 3 | 100.0% | 0.2256 |
-| WTA | 3 | 100.0% | 0.2256 |
+| All | 4 | 100.0% | 0.3372 |
+| WTA | 4 | 100.0% | 0.3372 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 _none yet_
 
-**Drift check WTA:** INSUFFICIENT DATA — n=3
+**Drift check WTA:** INSUFFICIENT DATA — n=4
 
 ## Recent model changes
 - 2026-12-15 19:08: v2 wta: promoted — no champion
@@ -32,16 +32,18 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2026-12-16 13:05 | WTA | Open BLS de Limoges | **Sara Sorribes Tormo** vs Elsa Jacquemot | 51.1% | low |
-| 2026-12-16 14:30 | WTA | Open BLS de Limoges | **Jessika Ponchet** vs Amandine Monnot | 59.9% | medium |
-| 2026-12-16 16:30 | WTA | Open BLS de Limoges | **Lisa Pigato** vs Liv Boulard | 94.7% | low |
-| 2026-12-16 18:00 | WTA | Open BLS de Limoges | **Maria Timofeeva** vs Greet Minnen | 58.9% | medium |
-| 2026-12-17 05:00 | WTA | Open BLS de Limoges | **Joanna Garland** vs Ekaterine Gorgodze | 80.7% | medium |
-| 2026-12-17 05:00 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Mia Ristic | 92.9% | low |
+| 2026-12-16 15:45 | WTA | Open BLS de Limoges | **Jessika Ponchet** vs Amandine Monnot | 59.9% | medium |
+| 2026-12-16 17:30 | WTA | Open BLS de Limoges | **Lisa Pigato** vs Liv Boulard | 94.7% | low |
+| 2026-12-16 18:30 | WTA | Open BLS de Limoges | **Maria Timofeeva** vs Greet Minnen | 58.9% | medium |
+| 2026-12-17 09:00 | WTA | Open BLS de Limoges | **Joanna Garland** vs Ekaterine Gorgodze | 80.7% | medium |
+| 2026-12-17 10:30 | WTA | Open BLS de Limoges | **Zhang Shuai** vs Vendula Valdmannova | 62.4% | medium |
+| 2026-12-17 14:30 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Mia Ristic | 92.9% | low |
+| 2026-12-17 16:00 | WTA | Open BLS de Limoges | **Sara Sorribes Tormo** vs Alice Tubello | 65.8% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2026-12-16 | Sara Sorribes Tormo vs Elsa Jacquemot | Sara Sorribes Tormo | 51.1% | ✅ |
 | 2026-12-16 | Zhang Shuai vs Julia Avdeeva | Zhang Shuai | 76.5% | ✅ |
 | 2026-12-16 | Tina Nadine Smith vs Vendula Valdmannova | Vendula Valdmannova | 80.8% | ✅ |
 | 2026-12-15 | Greet Minnen vs Gina Feistel | Greet Minnen | 82.3% | ✅ |
@@ -80,7 +82,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-15 18:13 |
-| fixtures | done | 2026-12-16 13:59 |
-| news | done | 2026-12-16 15:44 |
+| fixtures | done | 2026-12-16 16:43 |
+| news | done | 2026-12-16 16:43 |
 | venues | done | 2026-12-15 18:13 |
 | weather | done | 2026-12-16 15:44 |
