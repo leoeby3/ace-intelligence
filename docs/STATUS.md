@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-17 20:02 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-17 21:16 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,13 +17,13 @@ _Updated automatically 2026-12-17 20:02 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 11 | 90.9% | 0.3677 |
-| WTA | 11 | 90.9% | 0.3677 |
+| All | 12 | 83.3% | 0.4264 |
+| WTA | 12 | 83.3% | 0.4264 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 _none yet_
 
-**Drift check WTA:** INSUFFICIENT DATA — n=11
+**Drift check WTA:** INSUFFICIENT DATA — n=12
 
 ## Recent model changes
 - 2026-12-15 19:08: v2 wta: promoted — no champion
@@ -32,20 +32,21 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2026-12-17 16:55 | WTA | Open BLS de Limoges | **Sara Sorribes Tormo** vs Alice Tubello | 65.8% | medium |
 | 2026-12-18 10:30 | WTA | Open BLS de Limoges | **Greet Minnen** vs Lisa Pigato | 67.0% | medium |
 | 2026-12-18 12:00 | WTA | Open BLS de Limoges | **Joanna Garland** vs Jessika Ponchet | 60.1% | medium |
 | 2026-12-18 13:00 | WTA | Open BLS de Limoges | **Zhang Shuai** vs Jenny Lim | 86.7% | medium |
+| 2026-12-18 14:30 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Alice Tubello | 92.2% | low |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2026-12-17 | Alice Tubello vs Sara Sorribes Tormo | Sara Sorribes Tormo | 65.8% | ❌ |
 | 2026-12-17 | Ekaterina Alexandrova vs Mia Ristic | Ekaterina Alexandrova | 92.9% | ✅ |
 | 2026-12-17 | Jessika Ponchet vs Anna-Lena Friedsam | Jessika Ponchet | 61.9% | ✅ |
 | 2026-12-17 | Joanna Garland vs Ekaterine Gorgodze | Joanna Garland | 80.7% | ✅ |
 | 2026-12-17 | Zhang Shuai vs Vendula Valdmannova | Zhang Shuai | 62.4% | ✅ |
-| 2026-12-16 | Lisa Pigato vs Liv Boulard | Lisa Pigato | 94.7% | ✅ |
 | 2026-12-16 | Greet Minnen vs Maria Timofeeva | Maria Timofeeva | 58.9% | ❌ |
+| 2026-12-16 | Lisa Pigato vs Liv Boulard | Lisa Pigato | 94.7% | ✅ |
 | 2026-12-16 | Amandine Monnot vs Jessika Ponchet | Jessika Ponchet | 59.9% | ✅ |
 | 2026-12-16 | Sara Sorribes Tormo vs Elsa Jacquemot | Sara Sorribes Tormo | 51.1% | ✅ |
 | 2026-12-16 | Zhang Shuai vs Julia Avdeeva | Zhang Shuai | 76.5% | ✅ |
@@ -86,7 +87,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-17 20:02 |
-| fixtures | done | 2026-12-17 18:13 |
-| news | done | 2026-12-17 19:23 |
+| fixtures | done | 2026-12-17 21:16 |
+| news | done | 2026-12-17 21:16 |
 | venues | done | 2026-12-17 20:02 |
-| weather | done | 2026-12-17 19:23 |
+| weather | done | 2026-12-17 21:16 |
