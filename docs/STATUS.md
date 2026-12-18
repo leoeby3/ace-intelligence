@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-18 11:42 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-18 12:55 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,13 +17,13 @@ _Updated automatically 2026-12-18 11:42 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 12 | 83.3% | 0.4264 |
-| WTA | 12 | 83.3% | 0.4264 |
+| All | 13 | 84.6% | 0.4244 |
+| WTA | 13 | 84.6% | 0.4244 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 _none yet_
 
-**Drift check WTA:** INSUFFICIENT DATA — n=12
+**Drift check WTA:** INSUFFICIENT DATA — n=13
 
 ## Recent model changes
 - 2026-12-15 19:08: v2 wta: promoted — no champion
@@ -32,19 +32,19 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2026-12-18 10:30 | WTA | Open BLS de Limoges | **Greet Minnen** vs Lisa Pigato | 67.0% | medium |
-| 2026-12-18 12:00 | WTA | Open BLS de Limoges | **Joanna Garland** vs Jessika Ponchet | 60.1% | medium |
-| 2026-12-18 13:00 | WTA | Open BLS de Limoges | **Zhang Shuai** vs Jenny Lim | 86.7% | medium |
-| 2026-12-18 14:30 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Alice Tubello | 92.2% | low |
+| 2026-12-18 12:25 | WTA | Open BLS de Limoges | **Joanna Garland** vs Jessika Ponchet | 60.1% | medium |
+| 2026-12-18 14:00 | WTA | Open BLS de Limoges | **Zhang Shuai** vs Jenny Lim | 86.7% | medium |
+| 2026-12-18 15:30 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Alice Tubello | 92.2% | low |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2026-12-18 | Lisa Pigato vs Greet Minnen | Greet Minnen | 67.0% | ✅ |
 | 2026-12-17 | Alice Tubello vs Sara Sorribes Tormo | Sara Sorribes Tormo | 65.8% | ❌ |
 | 2026-12-17 | Ekaterina Alexandrova vs Mia Ristic | Ekaterina Alexandrova | 92.9% | ✅ |
 | 2026-12-17 | Jessika Ponchet vs Anna-Lena Friedsam | Jessika Ponchet | 61.9% | ✅ |
-| 2026-12-17 | Joanna Garland vs Ekaterine Gorgodze | Joanna Garland | 80.7% | ✅ |
 | 2026-12-17 | Zhang Shuai vs Vendula Valdmannova | Zhang Shuai | 62.4% | ✅ |
+| 2026-12-17 | Joanna Garland vs Ekaterine Gorgodze | Joanna Garland | 80.7% | ✅ |
 | 2026-12-16 | Greet Minnen vs Maria Timofeeva | Maria Timofeeva | 58.9% | ❌ |
 | 2026-12-16 | Lisa Pigato vs Liv Boulard | Lisa Pigato | 94.7% | ✅ |
 | 2026-12-16 | Amandine Monnot vs Jessika Ponchet | Jessika Ponchet | 59.9% | ✅ |
@@ -87,7 +87,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-17 20:02 |
-| fixtures | done | 2026-12-18 09:50 |
-| news | done | 2026-12-18 11:42 |
+| fixtures | done | 2026-12-18 12:55 |
+| news | done | 2026-12-18 12:54 |
 | venues | done | 2026-12-17 20:02 |
-| weather | done | 2026-12-18 11:42 |
+| weather | done | 2026-12-18 12:55 |
