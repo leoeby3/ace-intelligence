@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-19 16:39 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-19 18:00 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,13 +17,13 @@ _Updated automatically 2026-12-19 16:39 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 16 | 87.5% | 0.3906 |
-| WTA | 16 | 87.5% | 0.3906 |
+| All | 17 | 88.2% | 0.3836 |
+| WTA | 17 | 88.2% | 0.3836 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 _none yet_
 
-**Drift check WTA:** INSUFFICIENT DATA — n=16
+**Drift check WTA:** INSUFFICIENT DATA — n=17
 
 ## Recent model changes
 - 2026-12-15 19:08: v2 wta: promoted — no champion
@@ -32,15 +32,15 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2026-12-19 15:30 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Zhang Shuai | 76.3% | medium |
-| 2026-12-19 17:30 | WTA | Open BLS de Limoges | **Greet Minnen** vs Joanna Garland | 59.4% | medium |
+| 2026-12-19 17:35 | WTA | Open BLS de Limoges | **Greet Minnen** vs Joanna Garland | 59.4% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2026-12-19 | Ekaterina Alexandrova vs Zhang Shuai | Ekaterina Alexandrova | 76.3% | ✅ |
 | 2026-12-18 | Ekaterina Alexandrova vs Alice Tubello | Ekaterina Alexandrova | 92.2% | ✅ |
-| 2026-12-18 | Joanna Garland vs Jessika Ponchet | Joanna Garland | 60.1% | ✅ |
 | 2026-12-18 | Zhang Shuai vs Jenny Lim | Zhang Shuai | 86.7% | ✅ |
+| 2026-12-18 | Joanna Garland vs Jessika Ponchet | Joanna Garland | 60.1% | ✅ |
 | 2026-12-18 | Lisa Pigato vs Greet Minnen | Greet Minnen | 67.0% | ✅ |
 | 2026-12-17 | Alice Tubello vs Sara Sorribes Tormo | Sara Sorribes Tormo | 65.8% | ❌ |
 | 2026-12-17 | Ekaterina Alexandrova vs Mia Ristic | Ekaterina Alexandrova | 92.9% | ✅ |
@@ -52,7 +52,6 @@ _none yet_
 | 2026-12-16 | Amandine Monnot vs Jessika Ponchet | Jessika Ponchet | 59.9% | ✅ |
 | 2026-12-16 | Sara Sorribes Tormo vs Elsa Jacquemot | Sara Sorribes Tormo | 51.1% | ✅ |
 | 2026-12-16 | Zhang Shuai vs Julia Avdeeva | Zhang Shuai | 76.5% | ✅ |
-| 2026-12-16 | Tina Nadine Smith vs Vendula Valdmannova | Vendula Valdmannova | 80.8% | ✅ |
 
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
@@ -88,7 +87,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-18 20:40 |
-| fixtures | done | 2026-12-19 15:08 |
-| news | done | 2026-12-19 16:39 |
+| fixtures | done | 2026-12-19 17:32 |
+| news | done | 2026-12-19 17:32 |
 | venues | done | 2026-12-18 20:40 |
-| weather | done | 2026-12-19 15:39 |
+| weather | done | 2026-12-19 17:32 |
