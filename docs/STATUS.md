@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-20 13:55 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-20 14:52 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -32,7 +32,7 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2026-12-20 14:30 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Joanna Garland | 82.7% | medium |
+| 2026-12-20 15:00 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Joanna Garland | 82.7% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
@@ -87,7 +87,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-19 21:34 |
-| fixtures | done | 2026-12-20 12:07 |
-| news | done | 2026-12-20 13:55 |
+| fixtures | done | 2026-12-20 14:52 |
+| news | done | 2026-12-20 14:52 |
 | venues | done | 2026-12-19 21:34 |
 | weather | done | 2026-12-20 13:55 |
