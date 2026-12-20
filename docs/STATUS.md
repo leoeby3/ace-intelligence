@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-20 18:49 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-20 20:57 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,26 +17,25 @@ _Updated automatically 2026-12-20 18:49 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 18 | 83.3% | 0.4123 |
-| WTA | 18 | 83.3% | 0.4123 |
+| All | 19 | 84.2% | 0.4006 |
+| WTA | 19 | 84.2% | 0.4006 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 _none yet_
 
-**Drift check WTA:** INSUFFICIENT DATA — n=18
+**Drift check WTA:** INSUFFICIENT DATA — n=19
 
 ## Recent model changes
 - 2026-12-15 19:08: v2 wta: promoted — no champion
 - 2026-12-15 19:07: v1 atp: promoted — no champion
 
 ## Upcoming forecasts
-| Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
-|---|---|---|---|---|---|
-| 2026-12-20 15:00 | WTA | Open BLS de Limoges | **Ekaterina Alexandrova** vs Joanna Garland | 82.7% | medium |
+_none yet_
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2026-12-20 | Ekaterina Alexandrova vs Joanna Garland | Ekaterina Alexandrova | 82.7% | ✅ |
 | 2026-12-19 | Joanna Garland vs Greet Minnen | Greet Minnen | 59.4% | ❌ |
 | 2026-12-19 | Ekaterina Alexandrova vs Zhang Shuai | Ekaterina Alexandrova | 76.3% | ✅ |
 | 2026-12-18 | Ekaterina Alexandrova vs Alice Tubello | Ekaterina Alexandrova | 92.2% | ✅ |
@@ -51,7 +50,6 @@ _none yet_
 | 2026-12-16 | Greet Minnen vs Maria Timofeeva | Maria Timofeeva | 58.9% | ❌ |
 | 2026-12-16 | Lisa Pigato vs Liv Boulard | Lisa Pigato | 94.7% | ✅ |
 | 2026-12-16 | Amandine Monnot vs Jessika Ponchet | Jessika Ponchet | 59.9% | ✅ |
-| 2026-12-16 | Sara Sorribes Tormo vs Elsa Jacquemot | Sara Sorribes Tormo | 51.1% | ✅ |
 
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
@@ -87,7 +85,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-19 21:34 |
-| fixtures | done | 2026-12-20 16:59 |
-| news | done | 2026-12-20 18:49 |
+| fixtures | done | 2026-12-20 19:41 |
+| news | done | 2026-12-20 20:57 |
 | venues | done | 2026-12-19 21:34 |
-| weather | done | 2026-12-20 18:49 |
+| weather | done | 2026-12-20 20:57 |
