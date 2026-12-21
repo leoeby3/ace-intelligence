@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-21 02:37 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-21 05:29 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -11,8 +11,8 @@ _Updated automatically 2026-12-21 02:37 UTC. Research and forecasting only — n
 ## Champion models (walk-forward backtest)
 | Tour | Version | Trained | Model | Accuracy | Log loss |
 |---|---|---|---|---|---|
-| ATP | v1 | 2026-12-15 | ensemble | 67.8% | 0.5885 |
-| WTA | v2 | 2026-12-15 | ensemble | 67.2% | 0.5995 |
+| ATP | v3 | 2026-12-21 | ensemble | 67.8% | 0.5885 |
+| WTA | v4 | 2026-12-21 | ensemble | 67.2% | 0.5995 |
 
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
@@ -26,6 +26,8 @@ _none yet_
 **Drift check WTA:** INSUFFICIENT DATA — n=19
 
 ## Recent model changes
+- 2026-12-21 05:23: v4 wta: promoted — walk-forward log loss 0.5995 vs champion 0.5995 (different windows; only 0 matches since champion cut-off)
+- 2026-12-21 05:21: v3 atp: promoted — walk-forward log loss 0.5885 vs champion 0.5885 (different windows; only 0 matches since champion cut-off)
 - 2026-12-15 19:08: v2 wta: promoted — no champion
 - 2026-12-15 19:07: v1 atp: promoted — no champion
 
@@ -68,24 +70,24 @@ _none yet_
 ## Research findings (latest per study)
 | Study | Run | Significant | Conclusion |
 |---|---|---|---|
-| news_injury_reports | 2026-12-15 | — | Not testable yet: 0 linked reports collected since None; the feeds only keep recent articles, so history accumulates from now on. Reports are shown on forecasts |
-| weather_conditions:wta | 2026-12-15 | — | Not tested yet: weather is available for only 0% of matches (the station download is still running). The study runs once coverage reaches 20%. |
-| weather_conditions:atp | 2026-12-15 | — | Not tested yet: weather is available for only 0% of matches (the station download is still running). The study runs once coverage reaches 20%. |
-| travel_jetlag:wta | 2026-12-15 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00035 (95% CI for the reduction +0.00008 to +0.00060; n=31,091): statistically de |
-| travel_jetlag:atp | 2026-12-15 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00022 (95% CI for the reduction -0.00002 to +0.00048; n=38,523): not detectable.  |
-| injury_availability:wta | 2026-12-15 | yes | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00114 (95% CI for the reduction +0.00061 to +0.00163; n=31,091): mat |
-| injury_availability:atp | 2026-12-15 | no | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00163 (95% CI for the reduction +0.00105 to +0.00216; n=38,523): mat |
-| weakness_scan:wta | 2026-12-15 | no | No segment shows a systematic bias after FDR correction. |
-| weakness_scan:atp | 2026-12-15 | yes | The model underestimates teenagers: they won 47.3% vs 44.0% predicted (n=2410, p=0.0005). |
-| ensemble_justification:wta | 2026-12-15 | no | Ensemble 0.5995 vs best single model (bayes_lr) 0.5986: not distinguishable (CI -0.0017 to +0.0001); vs simple average 0.6009: ensemble better. Ensemble at leas |
-| ensemble_justification:atp | 2026-12-15 | no | Ensemble 0.5885 vs best single model (bayes_lr) 0.5887: not distinguishable (CI -0.0008 to +0.0014); vs simple average 0.5909: ensemble better. Ensemble at leas |
-| market_benchmark:wta | 2026-12-15 | yes | Ensemble minus market log loss: +0.0085 (positive = market better; CI +0.0041 to +0.0131), n=5002. |
+| news_injury_reports | 2026-12-21 | — | Not testable yet: 14 linked reports collected since 2026-09-13; the feeds only keep recent articles, so history accumulates from now on. Reports are shown on fo |
+| weather_conditions:wta | 2026-12-21 | no | On top of Elo alone, adding weather/altitude reduces out-of-sample log loss by 0.00050 (95% CI for the reduction -0.00021 to +0.00127; n=31,091): not detectable |
+| weather_conditions:atp | 2026-12-21 | no | On top of Elo alone, adding weather/altitude reduces out-of-sample log loss by 0.00004 (95% CI for the reduction -0.00021 to +0.00029; n=38,523): not detectable |
+| travel_jetlag:wta | 2026-12-21 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00035 (95% CI for the reduction +0.00008 to +0.00060; n=31,091): statistically de |
+| travel_jetlag:atp | 2026-12-21 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00022 (95% CI for the reduction -0.00002 to +0.00048; n=38,523): not detectable.  |
+| injury_availability:wta | 2026-12-21 | yes | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00114 (95% CI for the reduction +0.00061 to +0.00163; n=31,091): mat |
+| injury_availability:atp | 2026-12-21 | no | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00163 (95% CI for the reduction +0.00105 to +0.00216; n=38,523): mat |
+| weakness_scan:wta | 2026-12-21 | no | No segment shows a systematic bias after FDR correction. |
+| weakness_scan:atp | 2026-12-21 | yes | The model underestimates teenagers: they won 47.3% vs 44.0% predicted (n=2410, p=0.0005). |
+| ensemble_justification:wta | 2026-12-21 | no | Ensemble 0.5995 vs best single model (bayes_lr) 0.5986: not distinguishable (CI -0.0017 to +0.0001); vs simple average 0.6009: ensemble better. Ensemble at leas |
+| ensemble_justification:atp | 2026-12-21 | no | Ensemble 0.5885 vs best single model (bayes_lr) 0.5887: not distinguishable (CI -0.0008 to +0.0014); vs simple average 0.5909: ensemble better. Ensemble at leas |
+| market_benchmark:wta | 2026-12-21 | yes | Ensemble minus market log loss: +0.0085 (positive = market better; CI +0.0041 to +0.0131), n=5002. |
 
 ## Collectors
 | Job | Last result | At (UTC) |
 |---|---|---|
-| availability | done | 2026-12-20 21:51 |
-| fixtures | done | 2026-12-21 01:29 |
-| news | done | 2026-12-21 02:37 |
-| venues | done | 2026-12-20 21:51 |
-| weather | done | 2026-12-21 02:37 |
+| availability | done | 2026-12-21 04:17 |
+| fixtures | done | 2026-12-21 05:29 |
+| news | done | 2026-12-21 05:29 |
+| venues | done | 2026-12-21 04:17 |
+| weather | done | 2026-12-21 05:29 |
