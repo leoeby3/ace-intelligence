@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-24 17:20 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-24 19:25 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -56,6 +56,9 @@ _none yet_
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
 |---|---|---|---|
+| 2026-12-24 | Jack Draper | injury | Jack Draper decides against making a January comeback from injury at Australian Open. |
+| 2026-12-24 | Emma Raducanu | withdrawal | Emma Raducanu , who has also been sidelined since the summer after suffering a stress fracture in her right sh |
+| 2026-12-24 | Jack Draper | withdrawal | Jack Draper out of Australian Open, to miss fifth grand slam in a row. |
 | 2026-11-26 | Jannik Sinner | withdrawal | Jannik Sinner is ruled out of the Australian Open in January following an operation on his knee. |
 | 2026-11-26 | Jannik Sinner | withdrawal | Jannik Sinner will miss the Australian Open next year while he recovers from recent right knee surgery. |
 | 2026-11-26 | Jannik Sinner | injury | 2 Jannik Sinner missing 2027 Australian Open to rehab knee. |
@@ -63,9 +66,6 @@ _none yet_
 | 2026-11-14 | Karolina Muchova | withdrawal | Karolina Muchova withdraws from WTA Finals due to illness. |
 | 2026-11-10 | Jannik Sinner | injury | Jannik Sinner, who has not played since July with a knee injury, said Tuesday he aims to return at an exhibiti |
 | 2026-11-07 | Elena Rybakina | withdrawal | 1 Elena Rybakina withdraws from WTA Finals for medical reasons. |
-| 2026-10-30 | Leylah Fernandez | withdrawal | 1-ranked player and top seed in the Pan Pacific Open, withdrew from her quarterfinal match on Friday, handing  |
-| 2026-10-30 | Elena Rybakina | withdrawal | Elena Rybakina withdraws from Pan Pacific Open quarterfinals, citing injury. |
-| 2026-10-20 | Iga Swiatek | withdrawal | Iga Swiatek has withdrawn from the Ningbo Open in China due to a nagging thigh injury and is in jeopardy to ma |
 
 ## Research findings (latest per study)
 | Study | Run | Significant | Conclusion |
@@ -87,7 +87,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-24 05:54 |
-| fixtures | done | 2026-12-24 17:20 |
-| news | done | 2026-12-24 17:20 |
+| fixtures | done | 2026-12-24 19:25 |
+| news | done | 2026-12-24 19:24 |
 | venues | done | 2026-12-24 05:54 |
-| weather | done | 2026-12-24 17:20 |
+| weather | done | 2026-12-24 19:25 |
