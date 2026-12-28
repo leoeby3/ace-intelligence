@@ -1,18 +1,18 @@
 # ACE bot status
 
-_Updated automatically 2026-12-28 03:59 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-28 05:53 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
 |---|---|---|
-| ATP | 2026-12-13 | 326,714 |
-| WTA | 2026-11-22 | 480,073 |
+| ATP | 2026-12-13 | 326,711 |
+| WTA | 2026-11-22 | 480,070 |
 
 ## Champion models (walk-forward backtest)
 | Tour | Version | Trained | Model | Accuracy | Log loss |
 |---|---|---|---|---|---|
-| ATP | v3 | 2026-12-21 | ensemble | 67.8% | 0.5885 |
-| WTA | v4 | 2026-12-21 | ensemble | 67.2% | 0.5995 |
+| ATP | v5 | 2026-12-28 | ensemble | 67.9% | 0.5885 |
+| WTA | v6 | 2026-12-28 | ensemble | 67.1% | 0.5993 |
 
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
@@ -26,6 +26,8 @@ _none yet_
 **Drift check WTA:** INSUFFICIENT DATA — n=19
 
 ## Recent model changes
+- 2026-12-28 05:46: v6 wta: promoted — walk-forward log loss 0.5993 vs champion 0.5995 (different windows; only 0 matches since champion cut-off)
+- 2026-12-28 05:44: v5 atp: promoted — walk-forward log loss 0.5885 vs champion 0.5885 (different windows; only 0 matches since champion cut-off)
 - 2026-12-21 05:23: v4 wta: promoted — walk-forward log loss 0.5995 vs champion 0.5995 (different windows; only 0 matches since champion cut-off)
 - 2026-12-21 05:21: v3 atp: promoted — walk-forward log loss 0.5885 vs champion 0.5885 (different windows; only 0 matches since champion cut-off)
 - 2026-12-15 19:08: v2 wta: promoted — no champion
@@ -70,24 +72,24 @@ _none yet_
 ## Research findings (latest per study)
 | Study | Run | Significant | Conclusion |
 |---|---|---|---|
-| news_injury_reports | 2026-12-21 | — | Not testable yet: 14 linked reports collected since 2026-09-13; the feeds only keep recent articles, so history accumulates from now on. Reports are shown on fo |
-| weather_conditions:wta | 2026-12-21 | no | On top of Elo alone, adding weather/altitude reduces out-of-sample log loss by 0.00050 (95% CI for the reduction -0.00021 to +0.00127; n=31,091): not detectable |
-| weather_conditions:atp | 2026-12-21 | no | On top of Elo alone, adding weather/altitude reduces out-of-sample log loss by 0.00004 (95% CI for the reduction -0.00021 to +0.00029; n=38,523): not detectable |
-| travel_jetlag:wta | 2026-12-21 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00035 (95% CI for the reduction +0.00008 to +0.00060; n=31,091): statistically de |
-| travel_jetlag:atp | 2026-12-21 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00022 (95% CI for the reduction -0.00002 to +0.00048; n=38,523): not detectable.  |
-| injury_availability:wta | 2026-12-21 | yes | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00114 (95% CI for the reduction +0.00061 to +0.00163; n=31,091): mat |
-| injury_availability:atp | 2026-12-21 | no | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00163 (95% CI for the reduction +0.00105 to +0.00216; n=38,523): mat |
-| weakness_scan:wta | 2026-12-21 | no | No segment shows a systematic bias after FDR correction. |
-| weakness_scan:atp | 2026-12-21 | yes | The model underestimates teenagers: they won 47.3% vs 44.0% predicted (n=2410, p=0.0005). |
-| ensemble_justification:wta | 2026-12-21 | no | Ensemble 0.5995 vs best single model (bayes_lr) 0.5986: not distinguishable (CI -0.0017 to +0.0001); vs simple average 0.6009: ensemble better. Ensemble at leas |
-| ensemble_justification:atp | 2026-12-21 | no | Ensemble 0.5885 vs best single model (bayes_lr) 0.5887: not distinguishable (CI -0.0008 to +0.0014); vs simple average 0.5909: ensemble better. Ensemble at leas |
-| market_benchmark:wta | 2026-12-21 | yes | Ensemble minus market log loss: +0.0085 (positive = market better; CI +0.0041 to +0.0131), n=5002. |
+| news_injury_reports | 2026-12-28 | — | Not testable yet: 17 linked reports collected since 2026-09-13; the feeds only keep recent articles, so history accumulates from now on. Reports are shown on fo |
+| weather_conditions:wta | 2026-12-28 | no | On top of Elo alone, adding weather/altitude reduces out-of-sample log loss by 0.00050 (95% CI for the reduction -0.00025 to +0.00118; n=31,088): not detectable |
+| weather_conditions:atp | 2026-12-28 | no | On top of Elo alone, adding weather/altitude reduces out-of-sample log loss by 0.00004 (95% CI for the reduction -0.00020 to +0.00029; n=38,520): not detectable |
+| travel_jetlag:wta | 2026-12-28 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00035 (95% CI for the reduction +0.00008 to +0.00060; n=31,088): statistically de |
+| travel_jetlag:atp | 2026-12-28 | no | On top of Elo alone, adding travel/jet-lag reduces out-of-sample log loss by 0.00022 (95% CI for the reduction -0.00000 to +0.00045; n=38,520): not detectable.  |
+| injury_availability:wta | 2026-12-28 | yes | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00115 (95% CI for the reduction +0.00060 to +0.00166; n=31,088): mat |
+| injury_availability:atp | 2026-12-28 | no | On top of Elo alone, adding injury/availability history reduces out-of-sample log loss by 0.00161 (95% CI for the reduction +0.00108 to +0.00219; n=38,520): mat |
+| weakness_scan:wta | 2026-12-28 | no | No segment shows a systematic bias after FDR correction. |
+| weakness_scan:atp | 2026-12-28 | yes | The model underestimates teenagers: they won 47.3% vs 44.0% predicted (n=2408, p=0.0003). |
+| ensemble_justification:wta | 2026-12-28 | no | Ensemble 0.5993 vs best single model (bayes_lr) 0.5986: not distinguishable (CI -0.0016 to +0.0001); vs simple average 0.6009: ensemble better. Ensemble at leas |
+| ensemble_justification:atp | 2026-12-28 | no | Ensemble 0.5885 vs best single model (bayes_lr) 0.5887: not distinguishable (CI -0.0009 to +0.0013); vs simple average 0.5909: ensemble better. Ensemble at leas |
+| market_benchmark:wta | 2026-12-28 | yes | Ensemble minus market log loss: +0.0081 (positive = market better; CI +0.0039 to +0.0128), n=5000. |
 
 ## Collectors
 | Job | Last result | At (UTC) |
 |---|---|---|
-| availability | done | 2026-12-27 07:57 |
+| availability | done | 2026-12-28 04:24 |
 | fixtures | done | 2026-12-28 03:59 |
-| news | done | 2026-12-28 03:59 |
-| venues | done | 2026-12-27 07:57 |
-| weather | done | 2026-12-28 03:59 |
+| news | done | 2026-12-28 05:53 |
+| venues | done | 2026-12-28 04:24 |
+| weather | done | 2026-12-28 05:53 |
