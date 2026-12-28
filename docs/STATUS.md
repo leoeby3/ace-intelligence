@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-28 14:09 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-28 15:52 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -90,6 +90,6 @@ _none yet_
 |---|---|---|
 | availability | done | 2026-12-28 04:24 |
 | fixtures | done | 2026-12-28 14:09 |
-| news | done | 2026-12-28 14:08 |
+| news | done | 2026-12-28 15:52 |
 | venues | done | 2026-12-28 04:24 |
-| weather | done | 2026-12-28 14:09 |
+| weather | done | 2026-12-28 15:52 |
