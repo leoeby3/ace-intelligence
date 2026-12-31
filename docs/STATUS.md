@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-31 07:10 UTC. Research and forecasting only — no betting._
+_Updated automatically 2026-12-31 08:31 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -34,7 +34,17 @@ _none yet_
 - 2026-12-15 19:07: v1 atp: promoted — no champion
 
 ## Upcoming forecasts
-_none yet_
+| Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
+|---|---|---|---|---|---|
+| 2027-01-01 00:00 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maddison Inglis | 80.4% | high |
+| 2027-01-01 00:00 | WTA | Brisbane International presented by ANZ | **Kristina Liutova** vs Lizette Cabrera | 85.7% | high |
+| 2027-01-01 00:00 | WTA | Brisbane International presented by ANZ | **Kayla Day** vs Jodie Burrage | 81.6% | high |
+| 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Polina Kudermetova** vs Rebecca Sramkova | 62.3% | medium |
+| 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Lucia Bronzetti** vs Tahlia Kokkinis | 66.0% | medium |
+| 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Oleksandra Oliynykova** vs Olivia Gadecki | 57.7% | low |
+| 2027-01-01 03:00 | WTA | Brisbane International presented by ANZ | **Zhang Shuai** vs Storm Hunter | 65.8% | medium |
+| 2027-01-01 03:00 | WTA | Brisbane International presented by ANZ | **Jil Teichmann** vs Katarzyna Kawa | 63.1% | medium |
+| 2027-01-01 03:00 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Teodora Kostovic | 73.7% | high |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
@@ -89,7 +99,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-31 07:10 |
-| fixtures | done | 2026-12-31 05:56 |
-| news | done | 2026-12-31 07:09 |
+| fixtures | done | 2026-12-31 08:31 |
+| news | done | 2026-12-31 08:30 |
 | venues | done | 2026-12-31 07:10 |
-| weather | done | 2026-12-31 07:09 |
+| weather | done | 2026-12-31 08:31 |
