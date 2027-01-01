@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-01 01:48 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-01 02:55 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,13 +17,15 @@ _Updated automatically 2027-01-01 01:48 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 19 | 84.2% | 0.4006 |
-| WTA | 19 | 84.2% | 0.4006 |
+| All | 23 | 78.3% | 0.4713 |
+| WTA | 23 | 78.3% | 0.4713 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
-_none yet_
+| Tour | Champion | Challenger | Shared graded | Champion acc. | Challenger acc. | Log-loss diff (− = challenger better) |
+|---|---|---|---|---|---|---|
+| WTA | v6 | v4 | 4 | 50.0% | 50.0% | +0.0061 |
 
-**Drift check WTA:** INSUFFICIENT DATA — n=19
+**Drift check WTA:** INSUFFICIENT DATA — n=23
 
 ## Recent model changes
 - 2026-12-28 05:46: v6 wta: promoted — walk-forward log loss 0.5993 vs champion 0.5995 (different windows; only 0 matches since champion cut-off)
@@ -36,34 +38,40 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2027-01-01 00:05 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maddison Inglis | 80.4% | high |
-| 2027-01-01 00:05 | WTA | Brisbane International presented by ANZ | **Kristina Liutova** vs Lizette Cabrera | 85.7% | high |
-| 2027-01-01 00:05 | WTA | Brisbane International presented by ANZ | **Kayla Day** vs Jodie Burrage | 81.6% | high |
-| 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Polina Kudermetova** vs Rebecca Sramkova | 62.3% | medium |
-| 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Lucia Bronzetti** vs Tahlia Kokkinis | 66.0% | medium |
-| 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Oleksandra Oliynykova** vs Olivia Gadecki | 57.7% | low |
-| 2027-01-01 03:00 | WTA | Brisbane International presented by ANZ | **Zhang Shuai** vs Storm Hunter | 65.8% | medium |
+| 2027-01-01 01:55 | WTA | Brisbane International presented by ANZ | **Polina Kudermetova** vs Rebecca Sramkova | 62.3% | medium |
+| 2027-01-01 02:50 | WTA | Brisbane International presented by ANZ | **Zhang Shuai** vs Storm Hunter | 65.8% | medium |
 | 2027-01-01 03:00 | WTA | Brisbane International presented by ANZ | **Jil Teichmann** vs Katarzyna Kawa | 63.1% | medium |
-| 2027-01-01 03:00 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Teodora Kostovic | 73.7% | high |
+| 2027-01-01 03:10 | WTA | Brisbane International presented by ANZ | **Lucia Bronzetti** vs Tahlia Kokkinis | 66.0% | medium |
+| 2027-01-01 04:00 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Teodora Kostovic | 73.7% | high |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Jasmine Paolini** vs Anhelina Kalinina | 68.7% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Nikola Bartunkova** vs Magdalena Frech | 68.9% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ekaterina Alexandrova** vs Sara Bejlek | 63.6% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Peyton Stearns** vs Zeynep Sonmez | 64.2% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Katie Boulter** vs Tatjana Maria | 63.0% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ann Li** vs Liudmila Samsonova | 58.0% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2027-01-01 | Oleksandra Oliynykova vs Olivia Gadecki | Oleksandra Oliynykova | 57.7% | ❌ |
+| 2027-01-01 | Jodie Burrage vs Kayla Day | Kayla Day | 81.6% | ✅ |
+| 2027-01-01 | Lizette Cabrera vs Kristina Liutova | Kristina Liutova | 85.7% | ❌ |
+| 2027-01-01 | Aliaksandra Sasnovich vs Maddison Inglis | Aliaksandra Sasnovich | 80.4% | ✅ |
 | 2026-12-20 | Ekaterina Alexandrova vs Joanna Garland | Ekaterina Alexandrova | 82.7% | ✅ |
 | 2026-12-19 | Joanna Garland vs Greet Minnen | Greet Minnen | 59.4% | ❌ |
 | 2026-12-19 | Ekaterina Alexandrova vs Zhang Shuai | Ekaterina Alexandrova | 76.3% | ✅ |
 | 2026-12-18 | Ekaterina Alexandrova vs Alice Tubello | Ekaterina Alexandrova | 92.2% | ✅ |
-| 2026-12-18 | Joanna Garland vs Jessika Ponchet | Joanna Garland | 60.1% | ✅ |
 | 2026-12-18 | Zhang Shuai vs Jenny Lim | Zhang Shuai | 86.7% | ✅ |
+| 2026-12-18 | Joanna Garland vs Jessika Ponchet | Joanna Garland | 60.1% | ✅ |
 | 2026-12-18 | Lisa Pigato vs Greet Minnen | Greet Minnen | 67.0% | ✅ |
 | 2026-12-17 | Alice Tubello vs Sara Sorribes Tormo | Sara Sorribes Tormo | 65.8% | ❌ |
 | 2026-12-17 | Ekaterina Alexandrova vs Mia Ristic | Ekaterina Alexandrova | 92.9% | ✅ |
 | 2026-12-17 | Jessika Ponchet vs Anna-Lena Friedsam | Jessika Ponchet | 61.9% | ✅ |
-| 2026-12-17 | Joanna Garland vs Ekaterine Gorgodze | Joanna Garland | 80.7% | ✅ |
 | 2026-12-17 | Zhang Shuai vs Vendula Valdmannova | Zhang Shuai | 62.4% | ✅ |
-| 2026-12-16 | Greet Minnen vs Maria Timofeeva | Maria Timofeeva | 58.9% | ❌ |
-| 2026-12-16 | Lisa Pigato vs Liv Boulard | Lisa Pigato | 94.7% | ✅ |
-| 2026-12-16 | Amandine Monnot vs Jessika Ponchet | Jessika Ponchet | 59.9% | ✅ |
 
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
@@ -99,7 +107,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-31 07:10 |
-| fixtures | done | 2027-01-01 00:13 |
-| news | done | 2027-01-01 01:48 |
+| fixtures | done | 2027-01-01 02:55 |
+| news | done | 2027-01-01 02:54 |
 | venues | done | 2026-12-31 07:10 |
-| weather | done | 2027-01-01 01:48 |
+| weather | done | 2027-01-01 02:55 |
