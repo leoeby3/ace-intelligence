@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-01 21:14 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-01 22:12 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -38,9 +38,9 @@ _Updated automatically 2027-01-01 21:14 UTC. Research and forecasting only — n
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2027-01-01 22:00 | WTA | ASB Classic | **Mary Stoiana** vs Ekaterine Gorgodze | 83.0% | high |
-| 2027-01-01 22:00 | WTA | ASB Classic | **Anna Siskova** vs Anna-Lena Friedsam | 67.9% | medium |
-| 2027-01-01 22:00 | WTA | ASB Classic | **Guiomar Maristany Zuleta De Reales** vs Elyse Tse | 89.4% | high |
+| 2027-01-01 22:05 | WTA | ASB Classic | **Mary Stoiana** vs Ekaterine Gorgodze | 83.0% | high |
+| 2027-01-01 22:05 | WTA | ASB Classic | **Anna Siskova** vs Anna-Lena Friedsam | 67.9% | medium |
+| 2027-01-01 22:05 | WTA | ASB Classic | **Guiomar Maristany Zuleta De Reales** vs Elyse Tse | 89.4% | high |
 | 2027-01-01 23:30 | WTA | ASB Classic | **Yeonwoo Ku** vs Julia Grabher | 61.2% | medium |
 | 2027-01-01 23:30 | WTA | ASB Classic | **Elizabeth Mandlik** vs Veronika Erjavec | 51.9% | low |
 | 2027-01-02 00:00 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Lizette Cabrera | 87.0% | high |
@@ -117,7 +117,7 @@ _Updated automatically 2027-01-01 21:14 UTC. Research and forecasting only — n
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2027-01-01 07:14 |
-| fixtures | done | 2027-01-01 19:24 |
-| news | done | 2027-01-01 21:14 |
+| fixtures | done | 2027-01-01 22:12 |
+| news | done | 2027-01-01 22:12 |
 | venues | done | 2027-01-01 07:14 |
 | weather | done | 2027-01-01 21:14 |
