@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-01 08:30 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-01 09:28 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -53,16 +53,16 @@ _Updated automatically 2027-01-01 08:30 UTC. Research and forecasting only — n
 | 2027-01-02 02:30 | WTA | ASB Classic | **Gabriela Knutson** vs Aishi Das | 78.1% | high |
 | 2027-01-02 03:00 | WTA | Brisbane International presented by ANZ | **Zhang Shuai** vs Elizara Yaneva | 60.4% | medium |
 | 2027-01-02 03:00 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Jil Teichmann | 64.5% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ekaterina Alexandrova** vs Sara Bejlek | 63.6% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Nikola Bartunkova** vs Magdalena Frech | 68.9% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Jasmine Paolini** vs Anhelina Kalinina | 68.7% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ann Li** vs Liudmila Samsonova | 58.0% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Katie Boulter** vs Tatjana Maria | 63.0% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Peyton Stearns** vs Zeynep Sonmez | 64.2% | medium |
 | 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Nikola Bartunkova** vs Magdalena Frech | 68.9% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Peyton Stearns** vs Zeynep Sonmez | 64.2% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ann Li** vs Liudmila Samsonova | 58.0% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ekaterina Alexandrova** vs Sara Bejlek | 63.6% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Katie Boulter** vs Tatjana Maria | 63.0% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Jasmine Paolini** vs Anhelina Kalinina | 68.7% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
@@ -117,7 +117,7 @@ _Updated automatically 2027-01-01 08:30 UTC. Research and forecasting only — n
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2027-01-01 07:14 |
-| fixtures | done | 2027-01-01 07:13 |
-| news | done | 2027-01-01 08:30 |
+| fixtures | done | 2027-01-01 09:28 |
+| news | done | 2027-01-01 09:27 |
 | venues | done | 2027-01-01 07:14 |
 | weather | done | 2027-01-01 08:30 |
