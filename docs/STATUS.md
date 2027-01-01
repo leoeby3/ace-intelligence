@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2026-12-31 23:38 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-01 01:48 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -36,9 +36,9 @@ _none yet_
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2027-01-01 00:00 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maddison Inglis | 80.4% | high |
-| 2027-01-01 00:00 | WTA | Brisbane International presented by ANZ | **Kristina Liutova** vs Lizette Cabrera | 85.7% | high |
-| 2027-01-01 00:00 | WTA | Brisbane International presented by ANZ | **Kayla Day** vs Jodie Burrage | 81.6% | high |
+| 2027-01-01 00:05 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maddison Inglis | 80.4% | high |
+| 2027-01-01 00:05 | WTA | Brisbane International presented by ANZ | **Kristina Liutova** vs Lizette Cabrera | 85.7% | high |
+| 2027-01-01 00:05 | WTA | Brisbane International presented by ANZ | **Kayla Day** vs Jodie Burrage | 81.6% | high |
 | 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Polina Kudermetova** vs Rebecca Sramkova | 62.3% | medium |
 | 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Lucia Bronzetti** vs Tahlia Kokkinis | 66.0% | medium |
 | 2027-01-01 01:30 | WTA | Brisbane International presented by ANZ | **Oleksandra Oliynykova** vs Olivia Gadecki | 57.7% | low |
@@ -99,7 +99,7 @@ _none yet_
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2026-12-31 07:10 |
-| fixtures | done | 2026-12-31 21:40 |
-| news | done | 2026-12-31 23:38 |
+| fixtures | done | 2027-01-01 00:13 |
+| news | done | 2027-01-01 01:48 |
 | venues | done | 2026-12-31 07:10 |
-| weather | done | 2026-12-31 22:41 |
+| weather | done | 2027-01-01 01:48 |
