@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-02 01:57 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-02 03:49 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,15 +17,15 @@ _Updated automatically 2027-01-02 01:57 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 32 | 81.2% | 0.4560 |
-| WTA | 32 | 81.2% | 0.4560 |
+| All | 36 | 83.3% | 0.4426 |
+| WTA | 36 | 83.3% | 0.4426 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 | Tour | Champion | Challenger | Shared graded | Champion acc. | Challenger acc. | Log-loss diff (− = challenger better) |
 |---|---|---|---|---|---|---|
-| WTA | v6 | v4 | 13 | 76.9% | 76.9% | +0.0030 |
+| WTA | v6 | v4 | 17 | 82.4% | 82.4% | +0.0029 |
 
-**Drift check WTA:** OK — live log loss 0.4560 vs backtest 0.5960 (n=32, p=0.975)
+**Drift check WTA:** OK — live log loss 0.4426 vs backtest 0.5960 (n=36, p=0.990)
 
 ## Recent model changes
 - 2026-12-28 05:46: v6 wta: promoted — walk-forward log loss 0.5993 vs champion 0.5995 (different windows; only 0 matches since champion cut-off)
@@ -38,35 +38,43 @@ _Updated automatically 2027-01-02 01:57 UTC. Research and forecasting only — n
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2027-01-01 23:35 | WTA | ASB Classic | **Elizabeth Mandlik** vs Veronika Erjavec | 51.9% | low |
-| 2027-01-02 00:05 | WTA | Brisbane International presented by ANZ | **Noma Noha Akugue** vs Olivia Gadecki | 59.6% | medium |
-| 2027-01-02 00:10 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Lizette Cabrera | 87.0% | high |
-| 2027-01-02 01:00 | WTA | ASB Classic | **Oksana Selekhmeteva** vs Monique Barry | 97.3% | high |
-| 2027-01-02 01:20 | WTA | ASB Classic | **Robin Montgomery** vs Nadia Podoroska | 53.6% | low |
-| 2027-01-02 01:30 | WTA | Brisbane International presented by ANZ | **Rebecca Sramkova** vs Lucia Bronzetti | 66.3% | medium |
-| 2027-01-02 02:30 | WTA | ASB Classic | **Sara Sorribes Tormo** vs Lisa Pigato | 53.6% | low |
-| 2027-01-02 02:30 | WTA | ASB Classic | **Gabriela Knutson** vs Aishi Das | 78.1% | high |
-| 2027-01-02 02:30 | WTA | ASB Classic | **Emiliana Arango** vs Justina Mikulskyte | 75.8% | high |
-| 2027-01-02 03:00 | WTA | Brisbane International presented by ANZ | **Zhang Shuai** vs Elizara Yaneva | 60.4% | medium |
-| 2027-01-02 03:00 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Jil Teichmann | 64.5% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Nikola Bartunkova** vs Magdalena Frech | 68.9% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
+| 2027-01-02 01:35 | WTA | ASB Classic | **Robin Montgomery** vs Nadia Podoroska | 53.6% | low |
+| 2027-01-02 02:25 | WTA | Brisbane International presented by ANZ | **Rebecca Sramkova** vs Lucia Bronzetti | 66.3% | medium |
+| 2027-01-02 02:25 | WTA | ASB Classic | **Gabriela Knutson** vs Aishi Das | 78.1% | high |
+| 2027-01-02 02:55 | WTA | ASB Classic | **Sara Sorribes Tormo** vs Lisa Pigato | 53.6% | low |
+| 2027-01-02 04:00 | WTA | Brisbane International presented by ANZ | **Zhang Shuai** vs Elizara Yaneva | 60.4% | medium |
+| 2027-01-02 04:00 | WTA | ASB Classic | **Emiliana Arango** vs Justina Mikulskyte | 75.8% | high |
+| 2027-01-02 04:00 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Jil Teichmann | 64.5% | medium |
+| 2027-01-03 02:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
 | 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Peyton Stearns** vs Zeynep Sonmez | 64.2% | medium |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ann Li** vs Liudmila Samsonova | 58.0% | medium |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ekaterina Alexandrova** vs Sara Bejlek | 63.6% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
+| 2027-01-03 05:00 | WTA | ASB Classic | **Mai Hontama** vs Guiomar Maristany Zuleta De Reales | 55.7% | low |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
+| 2027-01-03 05:00 | WTA | ASB Classic | **Oksana Selekhmeteva** vs Caroline Dolehide | 54.5% | low |
+| 2027-01-03 05:00 | WTA | ASB Classic | **Yeonwoo Ku** vs Elizabeth Mandlik | 58.5% | medium |
+| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Nikola Bartunkova** vs Magdalena Frech | 68.9% | medium |
+| 2027-01-03 05:00 | WTA | ASB Classic | **Mary Stoiana** vs Anna Siskova | 59.3% | medium |
+| 2027-01-04 05:00 | WTA | ASB Classic | **Katie Volynets** vs Sofia Kenin | 64.4% | medium |
 | 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Katie Boulter** vs Tatjana Maria | 63.0% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ann Li** vs Liudmila Samsonova | 58.0% | medium |
 | 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Jasmine Paolini** vs Anhelina Kalinina | 68.7% | medium |
+| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ekaterina Alexandrova** vs Sara Bejlek | 63.6% | medium |
+| 2027-01-04 05:00 | WTA | ASB Classic | **Lanlana Tararudee** vs Kaitlin Quevedo | 57.6% | low |
+| 2027-01-04 05:00 | WTA | ASB Classic | **Darja Vidmanova** vs Sinja Kraus | 54.6% | low |
+| 2027-01-04 05:00 | WTA | ASB Classic | **Catherine McNally** vs Camila Osorio | 53.0% | low |
+| 2027-01-04 05:00 | WTA | ASB Classic | **Tereza Valentova** vs Antonia Ruzic | 65.2% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2027-01-02 | Oksana Selekhmeteva vs Monique Barry | Oksana Selekhmeteva | 97.3% | ✅ |
+| 2027-01-02 | Aliaksandra Sasnovich vs Lizette Cabrera | Aliaksandra Sasnovich | 87.0% | ✅ |
+| 2027-01-02 | Olivia Gadecki vs Noma Noha Akugue | Noma Noha Akugue | 59.6% | ✅ |
+| 2027-01-02 | Elizabeth Mandlik vs Veronika Erjavec | Elizabeth Mandlik | 51.9% | ✅ |
+| 2027-01-02 | Guiomar Maristany Zuleta De Reales vs Elyse Tse | Guiomar Maristany Zuleta De Reales | 89.4% | ✅ |
 | 2027-01-02 | Anna-Lena Friedsam vs Anna Siskova | Anna Siskova | 67.9% | ✅ |
 | 2027-01-02 | Julia Grabher vs Yeonwoo Ku | Yeonwoo Ku | 61.2% | ✅ |
 | 2027-01-02 | Mary Stoiana vs Ekaterine Gorgodze | Mary Stoiana | 83.0% | ✅ |
-| 2027-01-02 | Guiomar Maristany Zuleta De Reales vs Elyse Tse | Guiomar Maristany Zuleta De Reales | 89.4% | ✅ |
 | 2027-01-01 | Maria Timofeeva vs Teodora Kostovic | Maria Timofeeva | 73.7% | ✅ |
 | 2027-01-01 | Jil Teichmann vs Katarzyna Kawa | Jil Teichmann | 63.1% | ✅ |
 | 2027-01-01 | Zhang Shuai vs Storm Hunter | Zhang Shuai | 65.8% | ✅ |
@@ -74,10 +82,6 @@ _Updated automatically 2027-01-02 01:57 UTC. Research and forecasting only — n
 | 2027-01-01 | Tahlia Kokkinis vs Lucia Bronzetti | Lucia Bronzetti | 66.0% | ✅ |
 | 2027-01-01 | Aliaksandra Sasnovich vs Maddison Inglis | Aliaksandra Sasnovich | 80.4% | ✅ |
 | 2027-01-01 | Lizette Cabrera vs Kristina Liutova | Kristina Liutova | 85.7% | ❌ |
-| 2027-01-01 | Oleksandra Oliynykova vs Olivia Gadecki | Oleksandra Oliynykova | 57.7% | ❌ |
-| 2027-01-01 | Jodie Burrage vs Kayla Day | Kayla Day | 81.6% | ✅ |
-| 2026-12-20 | Ekaterina Alexandrova vs Joanna Garland | Ekaterina Alexandrova | 82.7% | ✅ |
-| 2026-12-19 | Joanna Garland vs Greet Minnen | Greet Minnen | 59.4% | ❌ |
 
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
@@ -113,7 +117,7 @@ _Updated automatically 2027-01-02 01:57 UTC. Research and forecasting only — n
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2027-01-01 07:14 |
-| fixtures | done | 2027-01-02 01:01 |
-| news | done | 2027-01-02 01:57 |
+| fixtures | done | 2027-01-02 03:49 |
+| news | done | 2027-01-02 03:48 |
 | venues | done | 2027-01-01 07:14 |
-| weather | done | 2027-01-02 01:01 |
+| weather | done | 2027-01-02 02:50 |
