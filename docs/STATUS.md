@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-02 12:53 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-02 14:39 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -41,28 +41,28 @@ _Updated automatically 2027-01-02 12:53 UTC. Research and forecasting only — n
 | 2027-01-02 22:00 | WTA | ASB Classic | **Yeonwoo Ku** vs Elizabeth Mandlik | 58.5% | medium |
 | 2027-01-02 22:00 | WTA | ASB Classic | **Mary Stoiana** vs Anna Siskova | 59.3% | medium |
 | 2027-01-02 22:00 | WTA | ASB Classic | **Mai Hontama** vs Guiomar Maristany Zuleta De Reales | 55.7% | low |
-| 2027-01-02 23:30 | WTA | ASB Classic | **Lisa Pigato** vs Aishi Das | 87.5% | medium |
-| 2027-01-02 23:30 | WTA | Workday Canberra International | **Yuan Yue** vs Melisa Ercan | 91.2% | low |
-| 2027-01-02 23:30 | WTA | ASB Classic | **Emiliana Arango** vs Justina Mikulskyte | 75.8% | high |
-| 2027-01-02 23:30 | WTA | Workday Canberra International | **Suzan Lamens** vs Katherine Sebov | 63.8% | medium |
 | 2027-01-02 23:30 | WTA | ASB Classic | **Oksana Selekhmeteva** vs Caroline Dolehide | 54.5% | low |
 | 2027-01-02 23:30 | WTA | Workday Canberra International | **Reese Brantmeier** vs You Xiaodi | 57.4% | low |
-| 2027-01-03 01:00 | WTA | Workday Canberra International | **Tyra Caterina Grant** vs Kyoka Okamura | 77.7% | medium |
+| 2027-01-02 23:30 | WTA | Workday Canberra International | **Suzan Lamens** vs Katherine Sebov | 63.8% | medium |
+| 2027-01-02 23:30 | WTA | ASB Classic | **Emiliana Arango** vs Justina Mikulskyte | 75.8% | high |
+| 2027-01-02 23:30 | WTA | ASB Classic | **Lisa Pigato** vs Aishi Das | 87.5% | medium |
+| 2027-01-02 23:30 | WTA | Workday Canberra International | **Yuan Yue** vs Melisa Ercan | 91.2% | low |
 | 2027-01-03 01:00 | WTA | Workday Canberra International | **Madison Brengle** vs Renee Alame | 87.2% | low |
-| 2027-01-03 01:00 | WTA | Brisbane International presented by ANZ | **Anastasia Potapova** vs Noma Noha Akugue | 76.3% | high |
-| 2027-01-03 01:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
 | 2027-01-03 01:00 | WTA | Workday Canberra International | **Darya Astakhova** vs Sayaka Ishii | 73.1% | medium |
+| 2027-01-03 01:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
+| 2027-01-03 01:00 | WTA | Brisbane International presented by ANZ | **Anastasia Potapova** vs Noma Noha Akugue | 76.3% | high |
+| 2027-01-03 01:00 | WTA | Workday Canberra International | **Tyra Caterina Grant** vs Kyoka Okamura | 77.7% | medium |
 | 2027-01-03 02:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
-| 2027-01-03 02:30 | WTA | Workday Canberra International | **Harmony Tan** vs Alevtina Ibragimova | 59.3% | medium |
 | 2027-01-03 02:30 | WTA | Workday Canberra International | **Dalma Galfi** vs Julia Avdeeva | 72.4% | medium |
+| 2027-01-03 02:30 | WTA | Workday Canberra International | **Harmony Tan** vs Alevtina Ibragimova | 59.3% | medium |
 | 2027-01-03 02:30 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
 | 2027-01-03 02:30 | WTA | Workday Canberra International | **Aliona Falei** vs Ma YeXin | 57.9% | low |
-| 2027-01-03 04:00 | WTA | Workday Canberra International | **Linda Fruhvirtova** vs Sofya Lansere | 75.1% | medium |
-| 2027-01-03 04:00 | WTA | Workday Canberra International | **Fiona Crawley** vs Francesca Curmi | 59.8% | medium |
-| 2027-01-03 04:00 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maya Joint | 51.6% | low |
+| 2027-01-03 04:00 | ATP | Bank of China Hong Kong Tennis Open | **Roman Andres Burruchaga** vs Dylan Dietrich | 83.9% | medium |
 | 2027-01-03 04:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
-| 2027-01-03 04:00 | WTA | Workday Canberra International | **Akasha Urhobo** vs Belle Thompson | 94.4% | low |
-| 2027-01-03 04:00 | WTA | Workday Canberra International | **Elena Pridankina** vs Heather Watson | 53.8% | low |
+| 2027-01-03 04:00 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maya Joint | 51.6% | low |
+| 2027-01-03 04:00 | ATP | Bank of China Hong Kong Tennis Open | **Michael Zheng** vs Kai Thompson | 96.7% | low |
+| 2027-01-03 04:00 | ATP | Bank of China Hong Kong Tennis Open | **Christopher O'Connell** vs Clement Chidekh | 56.2% | low |
+| 2027-01-03 04:00 | WTA | Workday Canberra International | **Linda Fruhvirtova** vs Sofya Lansere | 75.1% | medium |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
@@ -118,7 +118,7 @@ _Updated automatically 2027-01-02 12:53 UTC. Research and forecasting only — n
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2027-01-02 07:56 |
-| fixtures | done | 2027-01-02 12:09 |
-| news | done | 2027-01-02 12:53 |
+| fixtures | done | 2027-01-02 14:39 |
+| news | done | 2027-01-02 14:38 |
 | venues | done | 2027-01-02 07:56 |
-| weather | done | 2027-01-02 12:09 |
+| weather | done | 2027-01-02 13:48 |
