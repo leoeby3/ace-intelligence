@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-02 09:41 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -17,15 +17,15 @@ _Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — n
 ## Live track record (forecasts frozen before the match)
 |  | Graded | Accuracy | Log loss |
 |---|---|---|---|
-| All | 41 | 75.6% | 0.5020 |
-| WTA | 41 | 75.6% | 0.5020 |
+| All | 42 | 73.8% | 0.5147 |
+| WTA | 42 | 73.8% | 0.5147 |
 
 ## Model competition (live, same matches; a challenger replaces the champion only after ≥300 matches and a clear, significant win)
 | Tour | Champion | Challenger | Shared graded | Champion acc. | Challenger acc. | Log-loss diff (− = challenger better) |
 |---|---|---|---|---|---|---|
-| WTA | v6 | v4 | 22 | 68.2% | 68.2% | +0.0011 |
+| WTA | v6 | v4 | 23 | 65.2% | 65.2% | +0.0014 |
 
-**Drift check WTA:** OK — live log loss 0.5020 vs backtest 0.5960 (n=41, p=0.926)
+**Drift check WTA:** OK — live log loss 0.5147 vs backtest 0.5960 (n=42, p=0.896)
 
 ## Recent model changes
 - 2026-12-28 05:46: v6 wta: promoted — walk-forward log loss 0.5993 vs champion 0.5995 (different windows; only 0 matches since champion cut-off)
@@ -38,40 +38,41 @@ _Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — n
 ## Upcoming forecasts
 | Start (UTC) | Tour | Event | Pick | Prob. | Confidence |
 |---|---|---|---|---|---|
-| 2027-01-02 04:05 | WTA | Brisbane International presented by ANZ | **Maria Timofeeva** vs Jil Teichmann | 64.5% | medium |
-| 2027-01-02 04:15 | WTA | ASB Classic | **Emiliana Arango** vs Justina Mikulskyte | 75.8% | high |
 | 2027-01-02 22:00 | WTA | ASB Classic | **Mary Stoiana** vs Anna Siskova | 59.3% | medium |
 | 2027-01-02 22:00 | WTA | ASB Classic | **Yeonwoo Ku** vs Elizabeth Mandlik | 58.5% | medium |
 | 2027-01-02 22:00 | WTA | ASB Classic | **Mai Hontama** vs Guiomar Maristany Zuleta De Reales | 55.7% | low |
+| 2027-01-02 23:30 | WTA | ASB Classic | **Emiliana Arango** vs Justina Mikulskyte | 75.8% | high |
+| 2027-01-02 23:30 | WTA | Workday Canberra International | **Reese Brantmeier** vs You Xiaodi | 57.4% | low |
+| 2027-01-02 23:30 | WTA | Workday Canberra International | **Suzan Lamens** vs Katherine Sebov | 63.8% | medium |
 | 2027-01-02 23:30 | WTA | ASB Classic | **Lisa Pigato** vs Aishi Das | 87.5% | medium |
 | 2027-01-02 23:30 | WTA | ASB Classic | **Oksana Selekhmeteva** vs Caroline Dolehide | 54.5% | low |
+| 2027-01-02 23:30 | WTA | Workday Canberra International | **Yuan Yue** vs Melisa Ercan | 91.2% | low |
+| 2027-01-03 01:00 | WTA | Workday Canberra International | **Tyra Caterina Grant** vs Kyoka Okamura | 77.7% | medium |
+| 2027-01-03 01:00 | WTA | Workday Canberra International | **Madison Brengle** vs Renee Alame | 87.2% | low |
+| 2027-01-03 01:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
+| 2027-01-03 01:00 | WTA | Brisbane International presented by ANZ | **Anastasia Potapova** vs Noma Noha Akugue | 76.3% | high |
+| 2027-01-03 01:00 | WTA | Workday Canberra International | **Darya Astakhova** vs Sayaka Ishii | 73.1% | medium |
 | 2027-01-03 02:00 | WTA | Brisbane International presented by ANZ | **Ashlyn Krueger** vs Kimberly Birrell | 68.0% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Nikola Bartunkova** vs Magdalena Frech | 68.9% | medium |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Kamilla Rakhimova** vs Daria Kasatkina | 56.9% | low |
-| 2027-01-03 05:00 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Iva Jovic** vs Claire Liu | 77.4% | high |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Ann Li** vs Liudmila Samsonova | 58.0% | medium |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Katie Volynets** vs Sofia Kenin | 64.4% | medium |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Katie Boulter** vs Tatjana Maria | 63.0% | medium |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Peyton Stearns** vs Zeynep Sonmez | 64.2% | medium |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Lanlana Tararudee** vs Kaitlin Quevedo | 57.6% | low |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Darja Vidmanova** vs Sinja Kraus | 54.6% | low |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Catherine McNally** vs Camila Osorio | 53.0% | low |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Tereza Valentova** vs Antonia Ruzic | 65.2% | medium |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Sloane Stephens** vs Anna Blinkova | 52.9% | low |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Wang Xinyu** vs Julieta Pareja | 81.8% | high |
-| 2027-01-04 05:00 | WTA | ASB Classic | **Elina Svitolina** vs Bianca Andreescu | 82.7% | high |
-| 2027-01-04 05:00 | WTA | Brisbane International presented by ANZ | **Jasmine Paolini** vs Anhelina Kalinina | 68.7% | medium |
+| 2027-01-03 02:30 | WTA | Workday Canberra International | **Harmony Tan** vs Alevtina Ibragimova | 59.3% | medium |
+| 2027-01-03 02:30 | WTA | Workday Canberra International | **Dalma Galfi** vs Julia Avdeeva | 72.4% | medium |
+| 2027-01-03 02:30 | WTA | Workday Canberra International | **Aliona Falei** vs Ma YeXin | 57.9% | low |
+| 2027-01-03 02:30 | WTA | Brisbane International presented by ANZ | **Cristina Bucsa** vs Emerson Jones | 61.3% | medium |
+| 2027-01-03 04:00 | WTA | Brisbane International presented by ANZ | **Elena-Gabriela Ruse** vs Alycia Parks | 62.8% | medium |
+| 2027-01-03 04:00 | WTA | Workday Canberra International | **Linda Fruhvirtova** vs Sofya Lansere | 75.1% | medium |
+| 2027-01-03 04:00 | WTA | Brisbane International presented by ANZ | **Aliaksandra Sasnovich** vs Maya Joint | 51.6% | low |
+| 2027-01-03 04:00 | WTA | Workday Canberra International | **Fiona Crawley** vs Francesca Curmi | 59.8% | medium |
+| 2027-01-03 04:00 | WTA | Workday Canberra International | **Akasha Urhobo** vs Belle Thompson | 94.4% | low |
+| 2027-01-03 04:00 | WTA | Workday Canberra International | **Elena Pridankina** vs Heather Watson | 53.8% | low |
 
 ## Recently graded
 | Graded | Match | Pick | Prob. | Result |
 |---|---|---|---|---|
+| 2027-01-02 | Maria Timofeeva vs Jil Teichmann | Maria Timofeeva | 64.5% | ❌ |
 | 2027-01-02 | Robin Montgomery vs Nadia Podoroska | Robin Montgomery | 53.6% | ❌ |
 | 2027-01-02 | Zhang Shuai vs Elizara Yaneva | Zhang Shuai | 60.4% | ✅ |
-| 2027-01-02 | Lisa Pigato vs Sara Sorribes Tormo | Sara Sorribes Tormo | 53.6% | ❌ |
 | 2027-01-02 | Aishi Das vs Gabriela Knutson | Gabriela Knutson | 78.1% | ❌ |
 | 2027-01-02 | Rebecca Sramkova vs Lucia Bronzetti | Rebecca Sramkova | 66.3% | ❌ |
+| 2027-01-02 | Lisa Pigato vs Sara Sorribes Tormo | Sara Sorribes Tormo | 53.6% | ❌ |
 | 2027-01-02 | Oksana Selekhmeteva vs Monique Barry | Oksana Selekhmeteva | 97.3% | ✅ |
 | 2027-01-02 | Aliaksandra Sasnovich vs Lizette Cabrera | Aliaksandra Sasnovich | 87.0% | ✅ |
 | 2027-01-02 | Olivia Gadecki vs Noma Noha Akugue | Noma Noha Akugue | 59.6% | ✅ |
@@ -81,11 +82,13 @@ _Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — n
 | 2027-01-02 | Anna-Lena Friedsam vs Anna Siskova | Anna Siskova | 67.9% | ✅ |
 | 2027-01-02 | Julia Grabher vs Yeonwoo Ku | Yeonwoo Ku | 61.2% | ✅ |
 | 2027-01-01 | Jil Teichmann vs Katarzyna Kawa | Jil Teichmann | 63.1% | ✅ |
-| 2027-01-01 | Maria Timofeeva vs Teodora Kostovic | Maria Timofeeva | 73.7% | ✅ |
 
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
 |---|---|---|---|
+| 2027-01-02 | Jack Draper | withdrawal | -   Jack Draper out of Australian Open, to miss fifth Grand Slam in a row   
+-   Paris Olympics doubles gold m |
+| 2027-01-02 | Emma Raducanu | injury | Emma Raducanu wins first match in six months in Sydney on return from injury. |
 | 2027-01-02 | Emma Raducanu | injury | Emma Raducanu returns from a near-seven month injury lay-off to help Great Britain start their United Cup camp |
 | 2026-12-24 | Jack Draper | injury | Jack Draper decides against making a January comeback from injury at Australian Open. |
 | 2026-12-24 | Emma Raducanu | withdrawal | Emma Raducanu , who has also been sidelined since the summer after suffering a stress fracture in her right sh |
@@ -94,8 +97,6 @@ _Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — n
 | 2026-11-26 | Jannik Sinner | withdrawal | Jannik Sinner will miss the Australian Open next year while he recovers from recent right knee surgery. |
 | 2026-11-26 | Jannik Sinner | injury | 2 Jannik Sinner missing 2027 Australian Open to rehab knee. |
 | 2026-11-24 | Jannik Sinner | injury | Jannik Sinner has undergone a "minor" operation on his bothersome right knee after it didn't respond well enou |
-| 2026-11-14 | Karolina Muchova | withdrawal | Karolina Muchova withdraws from WTA Finals due to illness. |
-| 2026-11-10 | Jannik Sinner | injury | Jannik Sinner, who has not played since July with a knee injury, said Tuesday he aims to return at an exhibiti |
 
 ## Research findings (latest per study)
 | Study | Run | Significant | Conclusion |
@@ -117,7 +118,7 @@ _Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — n
 | Job | Last result | At (UTC) |
 |---|---|---|
 | availability | done | 2027-01-02 07:56 |
-| fixtures | done | 2027-01-02 06:56 |
-| news | done | 2027-01-02 07:55 |
+| fixtures | done | 2027-01-02 09:41 |
+| news | done | 2027-01-02 09:40 |
 | venues | done | 2027-01-02 07:56 |
-| weather | done | 2027-01-02 06:56 |
+| weather | done | 2027-01-02 08:46 |
