@@ -1,6 +1,6 @@
 # ACE bot status
 
-_Updated automatically 2027-01-02 06:56 UTC. Research and forecasting only — no betting._
+_Updated automatically 2027-01-02 07:56 UTC. Research and forecasting only — no betting._
 
 ## Data
 | Tour | Results up to | Matches |
@@ -86,6 +86,7 @@ _Updated automatically 2027-01-02 06:56 UTC. Research and forecasting only — n
 ## Latest injury / withdrawal reports (news)
 | Date | Player | Type | Report |
 |---|---|---|---|
+| 2027-01-02 | Emma Raducanu | injury | Emma Raducanu returns from a near-seven month injury lay-off to help Great Britain start their United Cup camp |
 | 2026-12-24 | Jack Draper | injury | Jack Draper decides against making a January comeback from injury at Australian Open. |
 | 2026-12-24 | Emma Raducanu | withdrawal | Emma Raducanu , who has also been sidelined since the summer after suffering a stress fracture in her right sh |
 | 2026-12-24 | Jack Draper | withdrawal | Jack Draper out of Australian Open, to miss fifth grand slam in a row. |
@@ -95,7 +96,6 @@ _Updated automatically 2027-01-02 06:56 UTC. Research and forecasting only — n
 | 2026-11-24 | Jannik Sinner | injury | Jannik Sinner has undergone a "minor" operation on his bothersome right knee after it didn't respond well enou |
 | 2026-11-14 | Karolina Muchova | withdrawal | Karolina Muchova withdraws from WTA Finals due to illness. |
 | 2026-11-10 | Jannik Sinner | injury | Jannik Sinner, who has not played since July with a knee injury, said Tuesday he aims to return at an exhibiti |
-| 2026-11-07 | Elena Rybakina | withdrawal | 1 Elena Rybakina withdraws from WTA Finals for medical reasons. |
 
 ## Research findings (latest per study)
 | Study | Run | Significant | Conclusion |
@@ -116,8 +116,8 @@ _Updated automatically 2027-01-02 06:56 UTC. Research and forecasting only — n
 ## Collectors
 | Job | Last result | At (UTC) |
 |---|---|---|
-| availability | done | 2027-01-01 07:14 |
+| availability | done | 2027-01-02 07:56 |
 | fixtures | done | 2027-01-02 06:56 |
-| news | done | 2027-01-02 06:55 |
-| venues | done | 2027-01-01 07:14 |
+| news | done | 2027-01-02 07:55 |
+| venues | done | 2027-01-02 07:56 |
 | weather | done | 2027-01-02 06:56 |
